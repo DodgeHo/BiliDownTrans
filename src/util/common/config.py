@@ -324,8 +324,8 @@ class SecretConfigItem(ConfigItem):
 class APPConfig(QConfig):
     # APP
     app_name = "BiliDownTrans"
-    app_version = "0.1.1"
-    app_comparable_version = "0.1.1"
+    app_version = "0.1.2"
+    app_comparable_version = "0.1.2"
     # 配置格式版本。**改动必须在 patch_config 里加对应的门禁并把它 +1**，
     # 否则已有用户配置里那份副本永远不会被更新（DefaultValue 只在配置文件不存在时
     # 作为初值）。与 app_version 不要求逐字对应。

@@ -5,7 +5,7 @@
 [CmdletBinding()]
 param(
     [string]$OutputDir = ".\release",
-    [string]$Version = "0.1.1"
+    [string]$Version = "0.1.2"
 )
 
 $ErrorActionPreference = "Stop"
@@ -51,6 +51,21 @@ Get-ChildItem -LiteralPath $root -Force | Where-Object {
 Get-ChildItem -LiteralPath $appDir -Recurse -Force -Directory | Where-Object {
     $_.Name -in @("__pycache__", ".pytest_cache", ".ruff_cache")
 } | Remove-Item -Recurse -Force
+
+# scripts/ 下曾误建过虚拟环境，残留的启动器与解释器不在 git 里，也不属于分发包。
+# 它们只有几百 KB，却会把「这个目录里怎么有一份 python.exe」这种疑问带给下载者
+$venvLeftovers = @(
+    "Activate.ps1", "activate", "activate.bat", "deactivate.bat",
+    "pip.exe", "pip3.exe", "pip3.12.exe", "python.exe", "pythonw.exe"
+)
+
+foreach ($name in $venvLeftovers) {
+    $leftover = Join-Path $appDir "scripts\$name"
+
+    if (Test-Path -LiteralPath $leftover) {
+        Remove-Item -LiteralPath $leftover -Force
+    }
+}
 
 $cscCandidates = @(
     (Get-Command csc -ErrorAction SilentlyContinue).Source,

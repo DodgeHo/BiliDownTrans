@@ -1,6 +1,6 @@
 [project]
 name = "bilidowntrans"
-version = "0.1.1"
+version = "0.1.2"
 description = "BiliDownTrans 是基于 Bili23 Downloader 改造的 B 站下载与 GPU 转录流水线工具。"
 readme = "README.md"
 license = "GPL-3.0"
