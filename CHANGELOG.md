@@ -17,6 +17,10 @@
 保留的 fork 改造：内置转录流水线与 Transcribe/device、CRLF+GBK 启动脚本、关闭启动自动检查更新、av==16.1.0 与 CUDA 可再发行包依赖、本项目的版本与文档身份。
 
 
+### 同步时新增
+
+- **转录语言全部可选**。底层 large-v3 本就支持 100 种语言（含日语与粤语），但 `Transcribe/transcribe_language` 写死 `zh` 且没有界面入口，日语视频会被硬按中文解码。设置页新增「转录」分组：语言下拉列出全部 100 种码（表放在 `util/common/transcribe_languages.py`，与 `faster_whisper/tokenizer.py` 一致）外加自动检测，常用语种置顶、其余按中文名排序；设备可选自动 / 仅显卡 / 仅 CPU。`auto` 在 worker 里映射成 `language=None` 交给 Whisper 自动检测，质量报告会记下实际语言。
+- **恢复非法字符替换为下划线**。fork 早期把文件名净化改成「删除」，与上游 2.22.x 的路径穿越防护测试冲突（18 个用例失败）；改回替换成 `_`，空格交给 `__normalize_path` 处理。
 ## 0.1.1 (2026-10-30)
 
 ### 修复

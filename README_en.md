@@ -40,7 +40,11 @@ The model is cached under the application data directory:
 
 `BiliDownTrans\models\faster-whisper-large-v3`
 
-If Hugging Face is unreachable, download the model manually and configure the local model directory. The transcription device is controlled by `Transcribe/device` in `config.json` (no settings UI yet): `auto` (default) uses `CUDA + float16` when an NVIDIA GPU is visible and falls back to `CPU + int8` otherwise — much slower, but still produces subtitles; `cuda` requires a GPU and reports the reason when none is detected; `cpu` always uses the CPU. Laptops on battery power may disable the discrete GPU; plug in and retry the task to get GPU transcription back.
+If Hugging Face is unreachable, download the model manually and configure the local model directory.
+
+**Transcription language**: `large-v3` supports 100 languages natively — it is not limited to Chinese and English. Settings > Transcription > Transcription Language lists all 100 (the same code table as `faster_whisper/tokenizer.py`) plus Auto Detect; Chinese, English, Japanese, Cantonese and Korean come first, the rest are sorted by name and each entry shows its language code. The default `zh` forces Japanese audio to be decoded as Chinese, so pick `日语 (ja)` for Japanese content. Auto Detect lets Whisper decide from the first 30 seconds (useful for mixed-language audio), and the quality report records the detected language.
+
+**Transcription device**: Settings > Transcription > Transcription Device maps to `Transcribe/device`. `auto` (default) uses `CUDA + float16` when an NVIDIA GPU is visible and falls back to `CPU + int8` otherwise — much slower, but still produces subtitles; `cuda` requires a GPU and reports the reason when none is detected; `cpu` always uses the CPU. Laptops on battery power may disable the discrete GPU; plug in and retry the task to get GPU transcription back.
 
 ## Upstream Projects
 

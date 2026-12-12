@@ -46,6 +46,12 @@ assert "qttest" in _TEST_APPDATA.as_posix(), (
 # 用例的结果取决于执行顺序
 shutil.rmtree(_TEST_APPDATA / "Bili23 Downloader", ignore_errors = True)
 
+# BiliDownTrans 把配置目录改成了自己的名字（见 util/common/config.py 的 config_path）。
+# 不同步清掉它的话，导入期 qconfig.load 会读到上一轮遗留的 config.json，
+# config.get() 便不再返回 DefaultValue 上那个对象本身，别名相关的用例会失败，
+# 而且「每轮测试从干净状态开始」这个前提也失效
+shutil.rmtree(_TEST_APPDATA / "BiliDownTrans", ignore_errors = True)
+
 # 必须早于 util.common.config 的导入：配置在导入期就会从密钥库读取
 import util.common.secret as _secret
 

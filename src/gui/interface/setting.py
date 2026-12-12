@@ -21,6 +21,7 @@ from util.common.signal_bus import signal_bus
 from util.common.translator import Translator
 from util.common.config import config
 from util.common.runtime import runtime
+from util.common.transcribe_languages import TRANSCRIBE_LANGUAGE_TEXTS
 
 import logging
 
@@ -90,6 +91,20 @@ class SettingInterface(ScrollArea):
         self.other_card = OtherAdvancedSettingCard(self.main_window, self)
         self.log_card = PushSettingCard(self.tr("View Logs"), FluentIcon.BOOK_SHELF, self.tr("Logs"), self.tr("View application logs"), self)
 
+        # Transcription（BiliDownTrans 自有）
+        self.transcribe_group = SettingCardGroup("转录", self)
+
+        self.transcribe_language_card = ComboBoxSettingCard(
+            config.transcribe_language, FluentIcon.LANGUAGE, "转录语言",
+            "large-v3 支持的 100 种语言全部可选；自动检测适合语种不固定或混说的视频",
+            list(TRANSCRIBE_LANGUAGE_TEXTS), self
+        )
+        self.transcribe_device_card = ComboBoxSettingCard(
+            config.transcribe_device, FluentIcon.SETTING, "转录设备",
+            "自动：没有可用 NVIDIA 显卡时退回 CPU，慢但能出字幕",
+            ["自动（无显卡退回 CPU）", "仅显卡 (cuda)", "仅 CPU (int8)"], self
+        )
+
         # Software Update
         self.update_group = SettingCardGroup(self.tr("Updates"), self)
 
@@ -131,6 +146,10 @@ class SettingInterface(ScrollArea):
         self.advanced_group.addSettingCard(self.other_card)
         self.advanced_group.addSettingCard(self.log_card)
 
+        # Transcription
+        self.transcribe_group.addSettingCard(self.transcribe_language_card)
+        self.transcribe_group.addSettingCard(self.transcribe_device_card)
+
         # Software Update
         self.update_group.addSettingCard(self.check_update_card)
 
@@ -142,6 +161,7 @@ class SettingInterface(ScrollArea):
         self.expand_layout.addWidget(self.additional_group)
         self.expand_layout.addWidget(self.file_naming_group)
         self.expand_layout.addWidget(self.advanced_group)
+        self.expand_layout.addWidget(self.transcribe_group)
         self.expand_layout.addWidget(self.update_group)
         self.expand_layout.addSpacing(20)
         self.expand_layout.addStretch(1)

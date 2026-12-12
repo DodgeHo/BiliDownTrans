@@ -8,6 +8,20 @@ import sys
 # 界面靠它把这条捡出来当错误信息显示，否则用户只会看到"转录进程退出码：1"
 ERROR_PREFIX = "ERROR: "
 
+# 传给 faster-whisper 的 language=None 表示自动检测。配置里的 auto / 空串都映射到它，
+# 因为 Whisper 会拿 "auto" 当 ISO 语言码去查表并报错，而不是当作"不指定"
+AUTO_LANGUAGE_TOKENS = {"auto", "detect", "none", ""}
+
+
+def normalize_language(value):
+    """把配置里的语言选项转成 WhisperModel.transcribe() 接受的 language 参数"""
+    code = (value or "").strip()
+
+    if code.lower() in AUTO_LANGUAGE_TOKENS:
+        return None
+
+    return code
+
 
 class TranscriptionError(RuntimeError):
     """带有可直接展示的中文原因，main() 会以 ERROR_PREFIX 单独打印"""
@@ -174,12 +188,15 @@ def transcribe(args):
 
     print(f"Input: {input_path}", flush = True)
     print(f"Model: {model_path}", flush = True)
+    language = normalize_language(args.language)
+
     print(f"Loading large-v3 on {device} {compute_type}...", flush = True)
+    print(f"Language: {language or 'auto detect'}", flush = True)
 
     model = WhisperModel(model_path, device = device, compute_type = compute_type)
     segments_gen, info = model.transcribe(
         str(input_path),
-        language = args.language,
+        language = language,
         task = "transcribe",
         beam_size = 5,
         temperature = 0,
@@ -229,7 +246,8 @@ def transcribe(args):
             "",
             f"- 输入：`{input_path}`",
             f"- 模型：`{model_path}`",
-            f"- 语言：`{args.language}`",
+            f"- 指定语言：`{args.language}`",
+            f"- 实际语言：`{getattr(info, 'language', None) or language or '未知'}`",
             f"- 分段数：{len(segments)}",
             f"- 词数：{len(words)}",
             "",
@@ -251,7 +269,7 @@ def main():
     parser.add_argument("input")
     parser.add_argument("--model", default = "Systran/faster-whisper-large-v3")
     parser.add_argument("--output-dir", default = str(Path.cwd()))
-    parser.add_argument("--language", default = "zh")
+    parser.add_argument("--language", default = "zh", help = "Whisper 语言码（zh/en/ja/yue/ko 等），auto 或不指定则自动检测")
     parser.add_argument("--device", default = "auto", choices = ("auto", "cuda", "cpu"), help = "auto：没显卡就退回 CPU；cuda：强制 GPU")
     args = parser.parse_args()
 

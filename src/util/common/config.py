@@ -13,6 +13,7 @@ from .enum import (
 )
 from ._json import loads, dumps_std
 from .runtime import runtime
+from .transcribe_languages import TRANSCRIBE_LANGUAGE_CODES
 
 from threading import Lock
 from typing import ClassVar
@@ -389,7 +390,9 @@ class APPConfig(QConfig):
     transcribe_script_path = ConfigItem("Transcribe", "transcribe_script_path", "")
     transcribe_model_path = ConfigItem("Transcribe", "transcribe_model_path", "")
     transcribe_model_repo = ConfigItem("Transcribe", "transcribe_model_repo", "Systran/faster-whisper-large-v3")
-    transcribe_language = ConfigItem("Transcribe", "transcribe_language", "zh")
+    # large-v3 支持的 100 种语言全部可选（码表见 util/common/transcribe_languages.py）；
+    # auto 不指定语言，交给 Whisper 用音频前 30 秒自己检测
+    transcribe_language = OptionsConfigItem("Transcribe", "transcribe_language", "zh", OptionsValidator(TRANSCRIBE_LANGUAGE_CODES))
     transcribe_parallel = RangeConfigItem("Transcribe", "transcribe_parallel", 1, RangeValidator(1, 4))
 
     # 转录设备策略：
@@ -397,7 +400,7 @@ class APPConfig(QConfig):
     #           就退回 CPU，慢但能出字幕
     #   cuda —— 强制 GPU，看不到显卡直接报错，不静默降级
     #   cpu  —— 强制 CPU
-    transcribe_device = ConfigItem("Transcribe", "device", "auto")
+    transcribe_device = OptionsConfigItem("Transcribe", "device", "auto", OptionsValidator(["auto", "cuda", "cpu"]))
 
     # 任务级自动重试（Issue #469）。只对网络类可重试错误生效，403/404 这类永久错误
     # 仍直接进终态，因此默认开启是安全的 —— 网络差的用户不必先去设置里找开关。

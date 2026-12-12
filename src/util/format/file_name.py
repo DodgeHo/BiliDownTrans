@@ -74,7 +74,10 @@ class FileNameFormatter:
         if not isinstance(value, str):
             return value
 
-        return re.sub(r'[<>:"/\\|?*\x00-\x1f\s]+', "", value)
+        # 必须替换成下划线而不是删掉：删掉会把 "../../etc/passwd" 压成 "etcpasswd"，
+        # 虽不逃逸但丢掉标题信息；替换后 ".." 也不会独立成路径段。
+        # 空格在文件名里合法，交给 __normalize_path 处理首尾，不在这里动
+        return re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", value)
 
     def __normalize_path(self, path_str: str):
         if not path_str:
