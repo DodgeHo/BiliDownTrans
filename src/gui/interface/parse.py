@@ -18,6 +18,7 @@ from util.common.signal_bus import signal_bus
 from util.common.icon import ExtendedFluentIcon
 from util.common.translator import Translator
 from util.common.data import url_patterns
+from util.common.data.url_pattern import bare_id_patterns
 from util.common.config import config
 from util.common.runtime import runtime
 
@@ -35,6 +36,7 @@ from collections import deque
 from threading import Event
 import logging
 import time
+import re
 
 # 同一次复制会被 clipboard.changed 触发多次：输入法、剪贴板管理器这类常驻程序会不断改写
 # 剪贴板，Windows 便会针对同一次变更连发若干次 WM_CLIPBOARDUPDATE。实测日志里同一条链接
@@ -54,6 +56,21 @@ WBI_WAIT_POLL_MS = 500
 # 等待期间每这么多拍主动推一次补取。补取自身有 30 秒节流（见 util/parse/parser/base.py），
 # 这里只是别让等待变成纯粹的干等 —— 启动时那条重试链可能早已耗尽预算放弃了
 WBI_FETCH_KICK_TICKS = 10
+
+# URL 合法字符集，取自 RFC 3986 的 unreserved + reserved + '%'。
+#
+# 用白名单而不是"排除中文和标点"：中文分享文案里的省略号（…，U+2026）、
+# 破折号（—，U+2014）、emoji 都不在 RFC 3986 里，黑名单列不全，白名单
+# 一次挡掉。末尾的 '() 等由 rstrip 兜底。
+_URL_CHARS = r"[A-Za-z0-9\-._~:/?#\[\]@!$&'()*+,;=%]+"
+
+CLIPBOARD_URL_RE = re.compile(
+    r"https?://(?:[\w-]+\.)*(?:bilibili\.com|b23\.tv|bili2233\.cn)/" + _URL_CHARS
+)
+
+_URL_TAIL_RE = re.compile(_URL_CHARS)
+
+_BARE_ID_PATTERN_SET = frozenset(pattern for _, pattern in bare_id_patterns)
 
 logger = logging.getLogger(__name__)
 
@@ -75,6 +92,9 @@ class ParseInterface(QFrame):
 
         self._triggered_by_clipboard = False
         self.download_options_dialog_opened = False
+        # 网络错误对话框是模态的，exec 期间剪贴板监听仍可能触发新一轮解析并再次失败，
+        # 已经开着一个时后续的同类错误退回到通知，不叠对话框
+        self._network_error_dialog_opened = False
 
         # 剪贴板去抖用：上一次自动解析的链接与时刻，见 CLIPBOARD_DEBOUNCE_S
         self._last_clipboard_url = None
@@ -346,7 +366,7 @@ class ParseInterface(QFrame):
 
         logger.info("解析成功，类别: %s", category_name)
 
-    def on_parse_error(self, error_message: str):
+    def on_parse_error(self, error_message: str, network_error = None):
         self.parse_btn.setIndeterminateState(False)
         self.progress_widget.hide_tip()
 
@@ -355,7 +375,25 @@ class ParseInterface(QFrame):
         self.reset_search()
         self.reset_parse_list()
 
+        if network_error is not None and not self._network_error_dialog_opened:
+            self.show_network_error_dialog(network_error, error_message)
+            return
+
         signal_bus.toast.show.emit(ToastNotificationCategory.ERROR, self.tr("Parse Failed"), error_message)
+
+    def show_network_error_dialog(self, network_error, error_message: str):
+        from gui.dialog.misc.network_error import NetworkErrorDialog
+
+        dialog = NetworkErrorDialog(network_error, error_message, self.main_window)
+
+        self._network_error_dialog_opened = True
+
+        try:
+            if dialog.exec():
+                self.main_window.show_proxy_setting()
+
+        finally:
+            self._network_error_dialog_opened = False
 
     def on_update_parse_list(self, title: str, category_name: str, root_node, current_episode_data: dict):
         self.parse_list.update_tree(root_node, current_episode_data)
@@ -377,6 +415,14 @@ class ParseInterface(QFrame):
         self._create_download_tasks()
 
     def _create_download_tasks(self):
+        # 放在下载选项对话框之后：要不要拦取决于是否下载音视频流，而这两项可能刚在对话框里改过。
+        # 必须赶在 get_checked_items 之前，它会把条目标记成已下载。
+        # BiliDownTrans 的「立即下载」与「高级下载」两条入口都汇到这里，守卫只写一次
+        from ..dialog.misc.download_without_login import confirm_download_without_login
+
+        if not confirm_download_without_login(self.main_window):
+            return
+
         # 获取选中的下载项
         checked_episodes_list = self.parse_list.get_checked_items(to_dict = True, mark_as_downloaded = True)
 
@@ -480,7 +526,51 @@ class ParseInterface(QFrame):
         if mime_data is None or not mime_data.hasText():
             return None
 
-        url = self.clipboard.text()
+        text = self.clipboard.text()
+
+        # 剪贴板是任意复制片段，可能是「看这个 https://... 挺有意思」这种句子，
+        # 不能直接拿整段文本去解析。先从文本里提取出真正的目标：
+        #
+        #   1. 有完整 B 站 URL → 提取 URL（保留 scheme 和 query）
+        #   2. 有 http 链接但不是 B 站 → 放弃，不再退化去抠里面夹带的裸 ID
+        #   3. 没有 URL → 用 url_patterns 对文本 search，取匹配段
+        #
+        # 第 2 条是必要的闸门：https://example.com/video/BV1Yb1pzDE5g 这种外部
+        # 链接里的 BV 号不该被当成本站视频解析。文本里一旦出现 http，要么是
+        # B 站 URL 被第 1 条接走，要么是外部链接整段放弃，不再往下抠裸 ID
+        if m := CLIPBOARD_URL_RE.search(text):
+            url = m.group(0)
+
+        elif "http://" in text or "https://" in text:
+            return None
+
+        else:
+            url = None
+
+            for _, pattern in url_patterns:
+                if m := pattern.search(text):
+                    if pattern in _BARE_ID_PATTERN_SET:
+                        url = m.group(0)
+
+                    elif tail := _URL_TAIL_RE.match(text, m.start()):
+                        url = tail.group(0)
+
+                    else:
+                        url = m.group(0)
+
+                    break
+
+        if not url:
+            return None
+
+        # 去掉 URL 末尾的英文标点：「see https://b23.tv/xxx.」的句号、
+        # 「[x](https://b23.tv/xxx)」的右括号、「...mD), nice」的 ), 都不属于链接。
+        # ' 与 * 在 _URL_CHARS 白名单里（RFC 3986 的 sub-delims），会被一并匹配进来：
+        # 「'https://b23.tv/xxx'」的引号、Markdown 加粗「**https://b23.tv/xxx**」的星号
+        url = url.rstrip(".,;:!?)]}>'*")
+
+        if not url:
+            return None
 
         # 同一次复制产生的重复通知只解析一次，见 CLIPBOARD_DEBOUNCE_S。
         # 启动补检与 clipboard.changed 走的是同一个入口，因此这里同时也挡掉了

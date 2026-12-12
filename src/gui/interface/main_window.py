@@ -1,6 +1,6 @@
 from PySide6.QtWidgets import QApplication, QWidget
 from PySide6.QtGui import QIcon, QPixmap
-from PySide6.QtCore import Qt, QTimer, QRect, Signal
+from PySide6.QtCore import Qt, QTimer, QRect
 
 from qfluentwidgets import (
     MSFluentWindow, SystemThemeListener, NavigationItemPosition, FluentIcon, InfoBadge, qrouter, setTheme
@@ -12,17 +12,27 @@ from util.common.icon import ExtendedFluentIcon
 from util.common.config import config
 from util.common.runtime import runtime
 from util.misc.macos import activate_app
-from util.thread.pool import GlobalThreadPoolTask
 
 from pathlib import Path
 import logging
 
 logger = logging.getLogger(__name__)
 
-class MainWindow(MSFluentWindow):
-    # 地区检测在后台线程执行，结果经信号切回 GUI 线程；传 None 表示这次没能检测出来
-    areaDetected = Signal(object)
+def system_theme_listener_supported() -> bool:
+    """
+    当前系统能否监听系统主题变化
 
+    qfluentwidgets 的 SystemThemeListener 靠 darkdetect 实现。darkdetect 在导入期按系统选后端，
+    认不出的系统退回 _dummy：Windows Server（platform.release() 是 "2025Server" 这类非数字串，
+    过不了它的版本判断）、Windows 10 1607 之前、macOS 10.14 之前。_dummy 的 listener 直接
+    raise NotImplementedError，监听线程一启动就带着未捕获的异常退出（打包自检在 GitHub 的
+    Windows Server runner 上发现）。这些系统本来也跟随不了系统主题，不启动即可
+    """
+    import darkdetect
+
+    return not darkdetect.listener.__module__.endswith("._dummy")
+
+class MainWindow(MSFluentWindow):
     def __init__(self):
         super().__init__()
 
@@ -58,8 +68,6 @@ class MainWindow(MSFluentWindow):
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
 
         self.setMicaEffectEnabled(config.get(config.mica_effect))
-
-        self.areaDetected.connect(self.on_area_detected)
 
         QTimer.singleShot(0, self.init_utils)
         
@@ -134,7 +142,7 @@ class MainWindow(MSFluentWindow):
         from gui.component.widget.flyout import FavoriteFlyoutWidget
         from gui.component.sys_tray import SystemTrayIcon
 
-        from qfluentwidgets import Flyout
+        from gui.component.widget.flyout_popup import Flyout
 
         from .download import DownloadInterface
         from .transcribe import TranscribeInterface
@@ -175,6 +183,13 @@ class MainWindow(MSFluentWindow):
         # _addSubInterface 中建立的 clicked -> switchTo 连接对本次点击不生效，此处手动切换一次
         self.switchTo(self.setting_interface)
 
+    def show_proxy_setting(self):
+        self.ensure_setting_interface()
+
+        # ensure_setting_interface 只在首次构造时切换，设置页已存在时要自己切过去
+        self.switchTo(self.setting_interface)
+        self.setting_interface.scroll_to_proxy_card()
+
     def connect_signals(self):
         # 跟随系统主题切换。该连接原先建立在设置界面中，设置界面改为懒加载后需要提前到此处
         config.themeChanged.connect(setTheme)
@@ -206,9 +221,10 @@ class MainWindow(MSFluentWindow):
         # 探测 FFmpeg 涉及磁盘 IO，放在首屏之后执行，check_ffmpeg 依赖其结果
         init_ffmpeg()
 
-        # 监听系统主题变化
-        self.theme_listener = SystemThemeListener(self)
-        self.theme_listener.start()
+        # 监听系统主题变化。不支持的系统上不启动，见 system_theme_listener_supported
+        if system_theme_listener_supported():
+            self.theme_listener = SystemThemeListener(self)
+            self.theme_listener.start()
 
         self.updater = Updater(self)
 
@@ -279,8 +295,16 @@ class MainWindow(MSFluentWindow):
         # 自行结束事件循环（那会让主窗口不可见时关掉任意无父窗口也把整个进程带走），
         # 于是退出必须由这里显式声明。少了这一句，窗口消失后进程会一直留在后台，
         # shutdown_process() 永远等不到 app.exec() 返回，托盘菜单的"退出"也就失效了
+        #
+        # 用 exit() 而不是 quit()：Qt 6 的 quit() 会走平台自己的退出流程，macOS 上即
+        # [NSApp terminate:]，AppKit 随后在这个 closeEvent 内部直接调用 libc 的 exit()。
+        # app.exec() 永远不会返回，shutdown_process() 被整个跳过，C++ 静态析构在主题监听、
+        # 数据库写入线程仍然存活时执行 —— 先是 "QThreadStorage: entry N destroyed before
+        # end of thread"，运行久了 shiboken 析构绑定表时直接段错误（#477）。
+        # exit() 只结束事件循环，退出与否在这里已经决定好了，也不需要 quit() 再发一次
+        # QEvent::Quit 去把所有窗口重新关一遍
         if e.isAccepted():
-            QApplication.quit()
+            QApplication.exit(0)
 
     def resizeEvent(self, e):
         if hasattr(self, "parse_interface"):
@@ -294,6 +318,26 @@ class MainWindow(MSFluentWindow):
         self.track_normal_geometry()
 
         return super().moveEvent(e)
+
+    def _updateSystemButtonRect(self):
+        """
+        qframelesswindow 在 macOS 上把红绿灯挪到窗口右上角（见 MSFluentWindow.systemTitleBarRect），
+        而且在每次 paintEvent 里都重新摆一遍。
+
+        全屏时 AppKit 会把红绿灯连同系统标题栏一起抽出来，放进随菜单栏下滑的那条悬浮标题栏里，
+        并按系统惯例排在左上角。此时两边轮流改写同一组按钮的坐标：系统每次布局把它们放回左边，
+        窗口一重绘又被搬到右边，用户看到的就是红绿灯在悬浮标题栏两端来回跳。
+
+        那条悬浮标题栏完全归系统管，全屏期间不再插手。退出全屏时 WindowStateChange 会再走一遍
+        父类逻辑，把按钮放回右上角。
+
+        这里覆盖的是 qframelesswindow 的私有方法，只在 mac 分支存在，其他平台永远不会被调用。
+        上游哪天改了方法名，这个覆盖会静默失效、退回来回跳的老问题，但不会崩溃。
+        """
+        if self.isFullScreen():
+            return
+
+        super()._updateSystemButtonRect()
 
     def request_exit(self):
         """
@@ -362,7 +406,9 @@ class MainWindow(MSFluentWindow):
         else:
             # 已登录，点击头像显示用户信息
             from ..component.profile import ProfileCard
-            from qfluentwidgets import Flyout, FlyoutAnimationType
+            from qfluentwidgets import FlyoutAnimationType
+
+            from ..component.widget.flyout_popup import Flyout
 
             Flyout.make(
                 view = ProfileCard(self),
@@ -394,9 +440,6 @@ class MainWindow(MSFluentWindow):
             self.show_tutorial_dialog()
 
             config.set(config.tutorial_dialog_shown, True)
-
-        if not config.get(config.select_area_dialog_shown):
-            self.detect_area()
 
         if not config.get(config.is_login):
             self.show_login_teaching_tip()
@@ -512,45 +555,6 @@ class MainWindow(MSFluentWindow):
         from ..dialog.update import UpdateDialog
 
         dialog = UpdateDialog(info, self)
-        dialog.exec()
-
-    def detect_area(self):
-        # 首次启动时自动判断出口地区，不再直接弹窗打断用户。
-        # 检测要发网络请求，放在全局线程池上跑，结果经 areaDetected 切回 GUI 线程
-        def worker():
-            from util.network.area import detect_area
-
-            try:
-                area = detect_area()
-
-            except Exception as e:
-                # 检测不出来不是异常路径，交给 on_area_detected 退回询问用户。
-                # 这里必须自己接住：GlobalThreadPoolTask.run_func 只记日志不外抛
-                logger.warning("自动检测地区失败：%s", e)
-
-                area = None
-
-            self.areaDetected.emit(area)
-
-        GlobalThreadPoolTask.run_func(worker)
-
-    def on_area_detected(self, area):
-        if area is None:
-            # 检测不出来就退回询问。静默保持默认的国内列表对海外用户是灾难：
-            # 下载全程走错地区的节点，而他们多半不知道设置里有这个开关
-            self.show_select_area_dialog()
-
-        else:
-            config.set(config.area, area)
-
-            logger.info("已根据出口地区自动选择 CDN 区域：%s", area.value)
-
-        config.set(config.select_area_dialog_shown, True)
-
-    def show_select_area_dialog(self):
-        from ..dialog.setting.select_area import SelectAreaDialog
-
-        dialog = SelectAreaDialog(self)
         dialog.exec()
 
     def center_on_screen(self, show = True):

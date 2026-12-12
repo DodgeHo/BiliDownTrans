@@ -40,7 +40,7 @@ BiliDownTrans 不把模型提交到 Git LFS，也不把 3GB 模型塞进 Release
 
 `BiliDownTrans\models\faster-whisper-large-v3`
 
-如果网络无法访问 Hugging Face，可以手动下载该模型，并在配置里指定本地模型目录。当前转录默认使用 `CUDA + float16`，需要 NVIDIA 显卡、驱动和可用 CUDA 运行环境；环境异常时任务会失败并保留记录，可修复后点击“重做”。
+如果网络无法访问 Hugging Face，可以手动下载该模型，并在配置里指定本地模型目录。转录设备由配置项 `Transcribe/device` 决定（目前无设置界面，需改 `config.json`）：`auto`（默认）有可用 NVIDIA 显卡时走 `CUDA + float16`，检测不到就自动退回 `CPU + int8`，速度慢很多但能出字幕；`cuda` 强制用显卡，检测不到直接报出原因；`cpu` 始终用 CPU。笔记本在电池供电时可能关掉独立显卡，接通电源后可重做任务回到 GPU。
 
 ## 与上游项目的关系
 

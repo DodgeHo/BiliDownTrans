@@ -2,19 +2,42 @@
 <!DOCTYPE TS>
 <TS version="2.1" language="zh_CN" sourcelanguage="en_US">
 <context>
-    <name>ADDITIONAL_FILES_QUALIFIER</name>
+    <name>ADDITIONAL_CONTENT_TAG</name>
     <message>
-        <location filename="../../util/common/translator.py" line="363"/>
+        <location filename="../../util/common/translator.py" line="114"/>
         <source>Danmaku</source>
         <translation>弹幕</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="364"/>
+        <location filename="../../util/common/translator.py" line="115"/>
         <source>Subtitles</source>
         <translation>字幕</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="365"/>
+        <location filename="../../util/common/translator.py" line="116"/>
+        <source>Cover</source>
+        <translation>封面</translation>
+    </message>
+    <message>
+        <location filename="../../util/common/translator.py" line="117"/>
+        <source>Metadata</source>
+        <translation>元数据</translation>
+    </message>
+</context>
+<context>
+    <name>ADDITIONAL_FILES_QUALIFIER</name>
+    <message>
+        <location filename="../../util/common/translator.py" line="390"/>
+        <source>Danmaku</source>
+        <translation>弹幕</translation>
+    </message>
+    <message>
+        <location filename="../../util/common/translator.py" line="391"/>
+        <source>Subtitles</source>
+        <translation>字幕</translation>
+    </message>
+    <message>
+        <location filename="../../util/common/translator.py" line="392"/>
         <source>Metadata</source>
         <translation>元数据</translation>
     </message>
@@ -296,7 +319,7 @@
 <context>
     <name>BATCH_SELECT_GUIDE</name>
     <message>
-        <location filename="../../util/common/translator.py" line="467"/>
+        <location filename="../../util/common/translator.py" line="502"/>
         <source>Press Ctrl + A to select all items, Ctrl + D to deselect all items
 You can also press shift + click to select a range of items.</source>
         <translation>按 Ctrl + A 全选，Ctrl + D 取消全选
@@ -443,52 +466,53 @@ You can also press shift + click to select a range of items.</source>
 <context>
     <name>CDNSettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="499"/>
+        <location filename="../../gui/component/setting/card.py" line="540"/>
         <source>CDN Settings</source>
         <translation>CDN 设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="499"/>
+        <location filename="../../gui/component/setting/card.py" line="540"/>
         <source>Adjust CDN settings used for downloading</source>
         <translation>调整用于下载的 CDN 设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="504"/>
-        <source>Configure…</source>
-        <translation>设置…</translation>
+        <location filename="../../gui/component/setting/card.py" line="552"/>
+        <source>Try the nodes in the list below before the ones assigned by Bilibili. When off, the list is only used as a fallback</source>
+        <translation>优先尝试下方列表中的节点，而不是 B 站分配的节点。关闭时，列表仅在 B 站分配的节点不可用时备用</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="505"/>
+        <source>Configure…</source>
+        <translation type="vanished">设置…</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/setting/card.py" line="545"/>
         <source>Customize…</source>
         <translation>自定义…</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="510"/>
+        <location filename="../../gui/component/setting/card.py" line="552"/>
         <source>Prefer Service Provider CDN</source>
         <translation>优先使用服务商 CDN</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="510"/>
         <source>Prefer CDN provided by cloud service providers to improve download stability</source>
-        <translation>优先使用服务器商提供的 CDN，提高下载稳定性</translation>
+        <translation type="vanished">优先使用服务器商提供的 CDN，提高下载稳定性</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="511"/>
         <source>Select Geographic Location</source>
-        <translation>选择地理位置</translation>
+        <translation type="vanished">选择地理位置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="511"/>
         <source>Select your actual location to automatically match a more suitable CDN server and improve download speed</source>
-        <translation>选择实际位置，以自动匹配更合适的 CDN 服务器并提升下载速度</translation>
+        <translation type="vanished">选择实际位置，以自动匹配更合适的 CDN 服务器并提升下载速度</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="512"/>
+        <location filename="../../gui/component/setting/card.py" line="553"/>
         <source>Customize Service Provider CDN</source>
         <translation>自定义服务商 CDN</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="512"/>
+        <location filename="../../gui/component/setting/card.py" line="553"/>
         <source>Customize the list and priority of service provider CDNs</source>
         <translation>自定义服务商 CDN 列表和优先级设置</translation>
     </message>
@@ -519,42 +543,42 @@ You can also press shift + click to select a range of items.</source>
 <context>
     <name>COLUMN_NAME</name>
     <message>
-        <location filename="../../util/common/translator.py" line="253"/>
+        <location filename="../../util/common/translator.py" line="278"/>
         <source>No.</source>
         <translation>序号</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="254"/>
+        <location filename="../../util/common/translator.py" line="279"/>
         <source>Title</source>
         <translation>标题</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="255"/>
+        <location filename="../../util/common/translator.py" line="280"/>
         <source>Notes</source>
         <translation>备注</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="256"/>
+        <location filename="../../util/common/translator.py" line="281"/>
         <source>Duration</source>
         <translation>时长</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="257"/>
+        <location filename="../../util/common/translator.py" line="282"/>
         <source>Publish Time / Favorite Time / Last Watched</source>
         <translation>发布时间 / 收藏时间 / 上次观看时间</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="260"/>
+        <location filename="../../util/common/translator.py" line="285"/>
         <source>Last Watched</source>
         <translation>上次观看时间</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="258"/>
+        <location filename="../../util/common/translator.py" line="283"/>
         <source>Publish Time</source>
         <translation>发布时间</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="259"/>
+        <location filename="../../util/common/translator.py" line="284"/>
         <source>Favorite Time</source>
         <translation>收藏时间</translation>
     </message>
@@ -562,62 +586,62 @@ You can also press shift + click to select a range of items.</source>
 <context>
     <name>CONVENTION_TYPE</name>
     <message>
-        <location filename="../../util/common/translator.py" line="156"/>
+        <location filename="../../util/common/translator.py" line="181"/>
         <source>Single Video</source>
         <translation>单个视频</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="157"/>
+        <location filename="../../util/common/translator.py" line="182"/>
         <source>Multi-part Series</source>
         <translation>分P视频</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="158"/>
+        <location filename="../../util/common/translator.py" line="183"/>
         <source>Collection</source>
         <translation>视频合集</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="159"/>
+        <location filename="../../util/common/translator.py" line="184"/>
         <source>Interactive Video</source>
         <translation>互动视频</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="160"/>
+        <location filename="../../util/common/translator.py" line="185"/>
         <source>Film &amp; TV</source>
         <translation>影视</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="161"/>
+        <location filename="../../util/common/translator.py" line="186"/>
         <source>Courses</source>
         <translation>课程</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="162"/>
+        <location filename="../../util/common/translator.py" line="187"/>
         <source>Favorites</source>
         <translation>收藏夹</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="163"/>
+        <location filename="../../util/common/translator.py" line="188"/>
         <source>Profile</source>
         <translation>个人空间</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="164"/>
+        <location filename="../../util/common/translator.py" line="189"/>
         <source>History</source>
         <translation>历史记录</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="165"/>
+        <location filename="../../util/common/translator.py" line="190"/>
         <source>Watch Later</source>
         <translation>稍后再看</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="166"/>
+        <location filename="../../util/common/translator.py" line="191"/>
         <source>Weekly Picks</source>
         <translation>每周必看</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="167"/>
+        <location filename="../../util/common/translator.py" line="192"/>
         <source>Music</source>
         <translation>音乐</translation>
     </message>
@@ -629,22 +653,22 @@ You can also press shift + click to select a range of items.</source>
 <context>
     <name>ChapterSettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="402"/>
+        <location filename="../../gui/component/setting/card.py" line="443"/>
         <source>Chapter Settings</source>
         <translation>章节设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="402"/>
+        <location filename="../../gui/component/setting/card.py" line="443"/>
         <source>Adjust chapter settings</source>
         <translation>调整章节相关设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="409"/>
+        <location filename="../../gui/component/setting/card.py" line="450"/>
         <source>Embed Chapters</source>
         <translation>嵌入章节信息</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="409"/>
+        <location filename="../../gui/component/setting/card.py" line="450"/>
         <source>Embed the video chapters into the video file, only effective when merging video and audio</source>
         <translation>将视频的分段章节写入视频文件，仅在合并视频和音频时生效</translation>
     </message>
@@ -652,27 +676,27 @@ You can also press shift + click to select a range of items.</source>
 <context>
     <name>CheckUpdateSettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="771"/>
+        <location filename="../../gui/component/setting/card.py" line="817"/>
         <source>Check for Updates</source>
         <translation>检查更新</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="771"/>
+        <location filename="../../gui/component/setting/card.py" line="817"/>
         <source>Check if a new version is available</source>
         <translation>检查是否有新版本可用</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="773"/>
+        <location filename="../../gui/component/setting/card.py" line="819"/>
         <source>Check Now</source>
         <translation>立即检查</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="778"/>
+        <location filename="../../gui/component/setting/card.py" line="824"/>
         <source>Include Prerelease Versions</source>
         <translation>包含预发布版本</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="778"/>
+        <location filename="../../gui/component/setting/card.py" line="824"/>
         <source>Include prerelease versions in update checks (may be unstable)</source>
         <translation>在更新检查中包含预发布版本（可能不稳定）</translation>
     </message>
@@ -746,42 +770,42 @@ You can also press shift + click to select a range of items.</source>
 <context>
     <name>CoverSettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="349"/>
+        <location filename="../../gui/component/setting/card.py" line="390"/>
         <source>Cover Download Settings</source>
         <translation>封面下载设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="349"/>
+        <location filename="../../gui/component/setting/card.py" line="390"/>
         <source>Adjust cover download settings</source>
         <translation>调整封面下载设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="362"/>
+        <location filename="../../gui/component/setting/card.py" line="403"/>
         <source>Download Cover</source>
         <translation>下载封面</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="363"/>
+        <location filename="../../gui/component/setting/card.py" line="404"/>
         <source>Cover Format</source>
         <translation>封面格式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="364"/>
+        <location filename="../../gui/component/setting/card.py" line="405"/>
         <source>Embed Cover</source>
         <translation>嵌入封面</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="364"/>
+        <location filename="../../gui/component/setting/card.py" line="405"/>
         <source>Embed the downloaded cover into the video file</source>
         <translation>将下载的封面嵌入到视频文件中</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="365"/>
+        <location filename="../../gui/component/setting/card.py" line="406"/>
         <source>Delete Cover After Embedding</source>
         <translation>嵌入后删除封面</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="365"/>
+        <location filename="../../gui/component/setting/card.py" line="406"/>
         <source>Delete the original cover file after embedding it into the video file</source>
         <translation>将封面嵌入视频文件后删除原封面文件</translation>
     </message>
@@ -789,17 +813,17 @@ You can also press shift + click to select a range of items.</source>
 <context>
     <name>DANMAKU_DENSITY</name>
     <message>
-        <location filename="../../util/common/translator.py" line="110"/>
+        <location filename="../../util/common/translator.py" line="135"/>
         <source>Normal</source>
         <translation>正常</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="111"/>
+        <location filename="../../util/common/translator.py" line="136"/>
         <source>High</source>
         <translation>较多</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="112"/>
+        <location filename="../../util/common/translator.py" line="137"/>
         <source>Overlap</source>
         <translation>重叠</translation>
     </message>
@@ -807,27 +831,27 @@ You can also press shift + click to select a range of items.</source>
 <context>
     <name>DANMAKU_SPEED</name>
     <message>
-        <location filename="../../util/common/translator.py" line="99"/>
+        <location filename="../../util/common/translator.py" line="124"/>
         <source>Very Slow</source>
         <translation>极慢</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="100"/>
+        <location filename="../../util/common/translator.py" line="125"/>
         <source>Slow</source>
         <translation>较慢</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="101"/>
+        <location filename="../../util/common/translator.py" line="126"/>
         <source>Normal</source>
         <translation>正常</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="102"/>
+        <location filename="../../util/common/translator.py" line="127"/>
         <source>Fast</source>
         <translation>较快</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="103"/>
+        <location filename="../../util/common/translator.py" line="128"/>
         <source>Very Fast</source>
         <translation>极快</translation>
     </message>
@@ -835,67 +859,67 @@ You can also press shift + click to select a range of items.</source>
 <context>
     <name>DEFAULT_RULE_NAMES</name>
     <message>
-        <location filename="../../util/common/translator.py" line="134"/>
+        <location filename="../../util/common/translator.py" line="159"/>
         <source>Preset: Single Video</source>
         <translation>预设规则：单个视频</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="135"/>
+        <location filename="../../util/common/translator.py" line="160"/>
         <source>Preset: Multi-part Series</source>
         <translation>预设规则：分P视频</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="136"/>
+        <location filename="../../util/common/translator.py" line="161"/>
         <source>Preset: Collection</source>
         <translation>预设规则：视频合集</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="137"/>
+        <location filename="../../util/common/translator.py" line="162"/>
         <source>Preset: Interactive Video</source>
         <translation>预设规则：互动视频</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="138"/>
+        <location filename="../../util/common/translator.py" line="163"/>
         <source>Preset: Film &amp; TV</source>
         <translation>预设规则：影视</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="139"/>
+        <location filename="../../util/common/translator.py" line="164"/>
         <source>Preset: Courses</source>
         <translation>预设规则：课程</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="140"/>
+        <location filename="../../util/common/translator.py" line="165"/>
         <source>Preset: Favorites</source>
         <translation>预设规则：收藏夹</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="141"/>
+        <location filename="../../util/common/translator.py" line="166"/>
         <source>Preset: Profile</source>
         <translation>预设规则：个人空间</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="143"/>
+        <location filename="../../util/common/translator.py" line="168"/>
         <source>Preset: History</source>
         <translation>预设规则：历史记录</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="144"/>
+        <location filename="../../util/common/translator.py" line="169"/>
         <source>Preset: Weekly Picks</source>
         <translation>预设规则：每周必看</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="145"/>
+        <location filename="../../util/common/translator.py" line="170"/>
         <source>Preset: Watch Later</source>
         <translation>预设规则：稍后再看</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="149"/>
+        <location filename="../../util/common/translator.py" line="174"/>
         <source>New rule</source>
         <translation>新建规则</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="142"/>
+        <location filename="../../util/common/translator.py" line="167"/>
         <source>Preset: Music</source>
         <translation>预设规则：音乐</translation>
     </message>
@@ -907,7 +931,7 @@ You can also press shift + click to select a range of items.</source>
 <context>
     <name>DUPLICATE_DOWNLOAD_GUIDE</name>
     <message>
-        <location filename="../../util/common/translator.py" line="462"/>
+        <location filename="../../util/common/translator.py" line="497"/>
         <source>This feature detects duplicates based on unique video identifiers (e.g., BV/av IDs), not filenames.
 Please note that download history is the sole basis for recognizing downloaded videos. Clearing it will prevent the system from identifying existing downloads, which may result in duplicate downloads.</source>
         <translation>本功能通过视频唯一标识（如 BV号、av号）判断是否重复，与文件名无关。
@@ -917,57 +941,97 @@ Please note that download history is the sole basis for recognizing downloaded v
 <context>
     <name>DanmakuSettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="261"/>
+        <location filename="../../gui/component/setting/card.py" line="260"/>
         <source>Danmaku Download Settings</source>
         <translation>弹幕下载设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="261"/>
+        <location filename="../../gui/component/setting/card.py" line="260"/>
         <source>Adjust danmaku download settings</source>
         <translation>调整弹幕下载设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="268"/>
+        <location filename="../../gui/component/setting/card.py" line="267"/>
         <source>Customize…</source>
         <translation>自定义…</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="276"/>
+        <location filename="../../gui/component/setting/card.py" line="271"/>
+        <source>Default (Danmaku)</source>
+        <translation>默认（弹幕）</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/setting/card.py" line="271"/>
+        <source>None</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/setting/card.py" line="271"/>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/setting/card.py" line="278"/>
+        <source>e.g. dm</source>
+        <translation>例如 dm</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/setting/card.py" line="287"/>
         <source>Download Danmaku</source>
         <translation>下载弹幕</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="277"/>
+        <location filename="../../gui/component/setting/card.py" line="288"/>
         <source>Danmaku Format</source>
         <translation>弹幕格式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="278"/>
+        <location filename="../../gui/component/setting/card.py" line="289"/>
         <source>Danmaku Style</source>
         <translation>弹幕样式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="278"/>
+        <location filename="../../gui/component/setting/card.py" line="289"/>
         <source>Only effective for ASS format danmaku</source>
         <translation>仅 ASS 格式弹幕有效</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="279"/>
+        <location filename="../../gui/component/setting/card.py" line="292"/>
+        <source>Danmaku File Suffix</source>
+        <translation>弹幕文件后缀</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/setting/card.py" line="293"/>
+        <source>Suffix added before the file extension; choose None to match the video filename</source>
+        <translation>添加到文件扩展名前的后缀；选择「无」可与视频文件名保持一致</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/setting/card.py" line="298"/>
+        <source>Custom Suffix</source>
+        <translation>自定义后缀</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/setting/card.py" line="299"/>
+        <source>Custom text before the file extension, without leading dot</source>
+        <translation>添加到文件扩展名前的自定义内容，无需填写开头的点号</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/setting/card.py" line="302"/>
         <source>Embed Danmaku</source>
         <translation>嵌入弹幕</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="279"/>
+        <location filename="../../gui/component/setting/card.py" line="302"/>
         <source>Embed danmaku into the video file as a subtitle track, only available when the format is ASS and the output container is MKV</source>
         <translation>将弹幕作为字幕轨嵌入到视频文件中，仅在弹幕格式为 ASS 且输出容器为 MKV 时可用</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="280"/>
+        <location filename="../../gui/component/setting/card.py" line="303"/>
         <source>Delete Danmaku After Embedding</source>
         <translation>嵌入后删除弹幕文件</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="280"/>
+        <location filename="../../gui/component/setting/card.py" line="303"/>
         <source>Delete the original danmaku file after embedding it into the video file</source>
         <translation>将弹幕嵌入视频文件后删除原弹幕文件</translation>
     </message>
@@ -997,47 +1061,67 @@ Please note that download history is the sole basis for recognizing downloaded v
 <context>
     <name>DownloadConcurrencySettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="758"/>
+        <location filename="../../gui/component/setting/card.py" line="794"/>
         <source>Download Concurrency</source>
         <translation>下载并发</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="758"/>
+        <location filename="../../gui/component/setting/card.py" line="794"/>
         <source>Adjust per-task threads, concurrent downloads, and speed limits</source>
         <translation>调整每任务线程数、并发下载数和速度限制</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="763"/>
+        <location filename="../../gui/component/setting/card.py" line="804"/>
         <source>Configure…</source>
         <translation>设置…</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="765"/>
+        <location filename="../../gui/component/setting/card.py" line="806"/>
         <source>Number of Threads</source>
         <translation>多线程数</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="766"/>
+        <location filename="../../gui/component/setting/card.py" line="807"/>
         <source>Number of Parallel Downloads</source>
         <translation>并行下载数</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="767"/>
+        <location filename="../../gui/component/setting/card.py" line="809"/>
+        <source>Number of Parallel Merges</source>
+        <translation>并行合并数</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/setting/card.py" line="809"/>
+        <source>Number of FFmpeg merges run at the same time. Recommended: 1 — higher values may make the system unresponsive</source>
+        <translation>同时运行的 FFmpeg 合并任务数，推荐设为 1，调高可能导致系统卡顿甚至无响应</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/setting/card.py" line="810"/>
         <source>Speed Limit Settings</source>
         <translation>速度限制设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="765"/>
+        <location filename="../../gui/component/setting/card.py" line="812"/>
+        <source>About Parallel Merges</source>
+        <translation>有关并行合并的说明</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/setting/card.py" line="813"/>
+        <source>Instructions</source>
+        <translation>说明</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/setting/card.py" line="806"/>
         <source>Adjust the number of threads used per task (default: 4)</source>
         <translation>调整单个任务使用的线程数，默认为 4</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="766"/>
+        <location filename="../../gui/component/setting/card.py" line="807"/>
         <source>Adjust the number of tasks downloaded simultaneously (default: 1)</source>
         <translation>调整同时下载的任务数，默认为 1</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="767"/>
+        <location filename="../../gui/component/setting/card.py" line="810"/>
         <source>Configure speed limit settings for downloads</source>
         <translation>配置下载的速度限制设置</translation>
     </message>
@@ -1045,32 +1129,32 @@ Please note that download history is the sole basis for recognizing downloaded v
 <context>
     <name>DownloadFormatCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="691"/>
+        <location filename="../../gui/component/setting/card.py" line="724"/>
         <source>Download Format</source>
         <translation>下载格式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="691"/>
+        <location filename="../../gui/component/setting/card.py" line="724"/>
         <source>Configure output format settings for downloaded files</source>
         <translation>设置下载文件的输出格式选项</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="696"/>
+        <location filename="../../gui/component/setting/card.py" line="729"/>
         <source>Choose the container format for the final output video file</source>
         <translation>选择最终输出视频文件的容器格式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="696"/>
+        <location filename="../../gui/component/setting/card.py" line="729"/>
         <source>Output Container Format</source>
         <translation>输出容器格式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="697"/>
+        <location filename="../../gui/component/setting/card.py" line="730"/>
         <source>Convert M4A to MP3</source>
         <translation>将 M4A 转换为 MP3</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="697"/>
+        <location filename="../../gui/component/setting/card.py" line="730"/>
         <source>Only applies when downloading audio-only streams. Disabled if video is also selected.</source>
         <translation>仅在下载纯音频流时有效</translation>
     </message>
@@ -1078,7 +1162,7 @@ Please note that download history is the sole basis for recognizing downloaded v
 <context>
     <name>DownloadHandlingSettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="729"/>
+        <location filename="../../gui/component/setting/card.py" line="762"/>
         <source>Download Handling</source>
         <translation>下载处理</translation>
     </message>
@@ -1087,118 +1171,128 @@ Please note that download history is the sole basis for recognizing downloaded v
         <translation type="vanished">配置下载提示、通知以及文件冲突处理方式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="737"/>
+        <location filename="../../gui/component/setting/card.py" line="771"/>
         <source>Continue</source>
         <translation>继续下载</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="737"/>
+        <location filename="../../gui/component/setting/card.py" line="771"/>
         <source>Skip</source>
         <translation>跳过下载</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="737"/>
+        <location filename="../../gui/component/setting/card.py" line="771"/>
         <source>Always ask</source>
         <translation>总是询问</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="738"/>
+        <location filename="../../gui/component/setting/card.py" line="772"/>
         <source>Auto-rename</source>
         <translation>自动重命名</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="738"/>
+        <location filename="../../gui/component/setting/card.py" line="772"/>
         <source>Overwrite</source>
         <translation>覆盖文件</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="741"/>
+        <location filename="../../gui/component/setting/card.py" line="775"/>
         <source>Show Download Options Dialog</source>
         <translation>下载时显示选项对话框</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="742"/>
+        <location filename="../../gui/component/setting/card.py" line="777"/>
+        <source>Confirm Downloads When Not Logged In</source>
+        <translation>未登录时下载前确认</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/setting/card.py" line="777"/>
+        <source>Ask before downloading when not logged in, since video quality is limited to 480P</source>
+        <translation>未登录时画质最高仅 480P，下载前先询问</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/setting/card.py" line="778"/>
         <source>Show Notifications</source>
         <translation>显示通知</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="743"/>
+        <location filename="../../gui/component/setting/card.py" line="779"/>
         <source>Retry Failed Downloads Automatically</source>
         <translation>下载失败后自动重试</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="743"/>
+        <location filename="../../gui/component/setting/card.py" line="779"/>
         <source>Re-queue a task after a network error, with an increasing delay between attempts</source>
         <translation>网络错误导致失败后，间隔逐次延长地重新排队下载</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="744"/>
+        <location filename="../../gui/component/setting/card.py" line="780"/>
         <source>Maximum Retry Attempts</source>
         <translation>最大重试次数</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="744"/>
+        <location filename="../../gui/component/setting/card.py" line="780"/>
         <source>Give up and wait for manual action after this many consecutive failed retries (default: 5)</source>
         <translation>连续重试这么多次仍未成功后，放弃并等待手动处理（默认：5）</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="745"/>
+        <location filename="../../gui/component/setting/card.py" line="781"/>
         <source>Preallocate File Space</source>
         <translation>预分配文件空间</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="746"/>
+        <location filename="../../gui/component/setting/card.py" line="782"/>
         <source>Duplicate Download Resolution</source>
         <translation>重复下载处理</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="746"/>
+        <location filename="../../gui/component/setting/card.py" line="782"/>
         <source>Choose the action when a duplicate download is detected</source>
         <translation>选择检测到重复下载时的操作</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="753"/>
+        <location filename="../../gui/component/setting/card.py" line="789"/>
         <source>About Duplicate Download Resolution</source>
         <translation>有关重复下载处理的说明</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="750"/>
+        <location filename="../../gui/component/setting/card.py" line="786"/>
         <source>About Preallocating File Space</source>
         <translation>有关预分配文件空间的说明</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="751"/>
-        <location filename="../../gui/component/setting/card.py" line="754"/>
+        <location filename="../../gui/component/setting/card.py" line="787"/>
+        <location filename="../../gui/component/setting/card.py" line="790"/>
         <source>Instructions</source>
         <translation>说明</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="748"/>
+        <location filename="../../gui/component/setting/card.py" line="784"/>
         <source>File Conflict Resolution</source>
         <translation>同名文件处理</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="729"/>
+        <location filename="../../gui/component/setting/card.py" line="762"/>
         <source>Configure download prompts, notifications, automatic retries, and file conflict handling</source>
         <translation>配置下载提示、通知、自动重试及同名文件处理</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="741"/>
+        <location filename="../../gui/component/setting/card.py" line="775"/>
         <source>Show a dialog before starting the download to customize settings for this task</source>
         <translation>在开始下载前弹出对话框，以便自定义本次下载设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="742"/>
+        <location filename="../../gui/component/setting/card.py" line="778"/>
         <source>Show notifications when downloads complete</source>
         <translation>当下载完成时显示通知</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="745"/>
+        <location filename="../../gui/component/setting/card.py" line="781"/>
         <source>Preallocate file space before downloading to improve performance</source>
         <translation>下载前预分配文件空间以提升性能</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="748"/>
+        <location filename="../../gui/component/setting/card.py" line="784"/>
         <source>Choose the action when a file with the same name already exists</source>
         <translation>选择当目标位置已存在同名文件时的操作</translation>
     </message>
@@ -1206,27 +1300,27 @@ Please note that download history is the sole basis for recognizing downloaded v
 <context>
     <name>DownloadInterface</name>
     <message>
-        <location filename="../../gui/interface/download.py" line="34"/>
+        <location filename="../../gui/interface/download.py" line="35"/>
         <source>No downloads in progress</source>
         <translation>没有正在下载的任务</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/download.py" line="44"/>
+        <location filename="../../gui/interface/download.py" line="47"/>
         <source>No completed downloads</source>
         <translation>没有下载完成的任务</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/download.py" line="55"/>
+        <location filename="../../gui/interface/download.py" line="59"/>
         <source>Downloading</source>
         <translation>正在下载</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/download.py" line="56"/>
+        <location filename="../../gui/interface/download.py" line="60"/>
         <source>Completed</source>
         <translation>下载完成</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/download.py" line="140"/>
+        <location filename="../../gui/interface/download.py" line="148"/>
         <source>Failed to query download tasks</source>
         <translation>查询下载任务失败</translation>
     </message>
@@ -1234,17 +1328,17 @@ Please note that download history is the sole basis for recognizing downloaded v
 <context>
     <name>DownloadListView</name>
     <message>
-        <location filename="../../gui/component/download_list/list_view.py" line="58"/>
+        <location filename="../../gui/component/download_list/list_view.py" line="67"/>
         <source>Re-parse</source>
         <translation>重新解析</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/list_view.py" line="61"/>
+        <location filename="../../gui/component/download_list/list_view.py" line="70"/>
         <source>Resume</source>
         <translation>继续</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/list_view.py" line="64"/>
+        <location filename="../../gui/component/download_list/list_view.py" line="73"/>
         <source>Pause</source>
         <translation>暂停</translation>
     </message>
@@ -1253,22 +1347,27 @@ Please note that download history is the sole basis for recognizing downloaded v
         <translation type="vanished">编辑下载选项</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/list_view.py" line="72"/>
+        <location filename="../../gui/component/download_list/list_view.py" line="81"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/list_view.py" line="66"/>
+        <location filename="../../gui/component/download_list/list_view.py" line="75"/>
         <source>Re-download</source>
         <translation>重新下载</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/list_view.py" line="187"/>
+        <location filename="../../gui/component/download_list/list_view.py" line="30"/>
+        <source>No matching tasks</source>
+        <translation>没有符合条件的任务</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/download_list/list_view.py" line="217"/>
         <source>Tasks being processed by FFmpeg cannot be redownloaded</source>
         <translation>处于 FFmpeg 处理中的任务无法重新下载</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/list_view.py" line="191"/>
+        <location filename="../../gui/component/download_list/list_view.py" line="221"/>
         <source>Selected task will be redownloaded</source>
         <translation>选定的任务开始重新下载</translation>
     </message>
@@ -1309,28 +1408,28 @@ Please note that download history is the sole basis for recognizing downloaded v
 <context>
     <name>DownloadPathSettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="150"/>
-        <location filename="../../gui/component/setting/card.py" line="220"/>
+        <location filename="../../gui/component/setting/card.py" line="149"/>
+        <location filename="../../gui/component/setting/card.py" line="219"/>
         <source>Choose folder</source>
         <translation>选择文件夹</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="150"/>
+        <location filename="../../gui/component/setting/card.py" line="149"/>
         <source>Download Path</source>
         <translation>下载路径</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="197"/>
+        <location filename="../../gui/component/setting/card.py" line="196"/>
         <source>{path} ({free} available)</source>
         <translation>{path} ({free} 可用)</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="211"/>
+        <location filename="../../gui/component/setting/card.py" line="210"/>
         <source>The file system of the selected path does not support sparse files</source>
         <translation>所选路径的文件系统不支持稀疏文件</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="212"/>
+        <location filename="../../gui/component/setting/card.py" line="211"/>
         <source>The file system type of the currently selected download path is {fs}, which does not support sparse files.
 
 If you continue, please disable the &quot;Preallocate file space&quot; option. (Settings → Behavior → Download Handling)</source>
@@ -1339,12 +1438,12 @@ If you continue, please disable the &quot;Preallocate file space&quot; option. (
 如继续使用，请关闭预分配文件空间选项。（设置 → 行为 → 下载处理）</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="230"/>
+        <location filename="../../gui/component/setting/card.py" line="229"/>
         <source>Download Directory Inaccessible</source>
         <translation>下载目录不可访问</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="231"/>
+        <location filename="../../gui/component/setting/card.py" line="230"/>
         <source>The selected download directory is inaccessible or lacks write permission. Please check and choose a different directory.</source>
         <translation>所选下载目录无法访问或没有写入权限，请检查后重新选择其他目录。</translation>
     </message>
@@ -1411,9 +1510,47 @@ If you continue, please disable the &quot;Preallocate file space&quot; option. (
     </message>
 </context>
 <context>
+    <name>DownloadWithoutLoginDialog</name>
+    <message>
+        <location filename="../../gui/dialog/misc/download_without_login.py" line="32"/>
+        <source>Not Logged In</source>
+        <translation>未登录</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/download_without_login.py" line="35"/>
+        <source>Your login has expired. Without logging in, videos can only be downloaded in up to 480P, and audio quality is also limited.</source>
+        <translation>登录已失效。不登录时视频最高只能下载 480P，音质同样受限。</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/download_without_login.py" line="37"/>
+        <source>You are not logged in. Without logging in, videos can only be downloaded in up to 480P, and audio quality is also limited.</source>
+        <translation>当前未登录。不登录时视频最高只能下载 480P，音质同样受限。</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/download_without_login.py" line="42"/>
+        <source>Don&apos;t show this again</source>
+        <translation>不再提示</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/download_without_login.py" line="53"/>
+        <source>Log In</source>
+        <translation>登录</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/download_without_login.py" line="54"/>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/download_without_login.py" line="56"/>
+        <source>Download Anyway</source>
+        <translation>仍然下载</translation>
+    </message>
+</context>
+<context>
     <name>Downloader</name>
     <message>
-        <location filename="../../util/download/downloader/downloader.py" line="1206"/>
+        <location filename="../../util/download/downloader/downloader.py" line="1489"/>
         <source>Audio</source>
         <translation>音频</translation>
     </message>
@@ -1542,12 +1679,12 @@ If you continue, please disable the &quot;Preallocate file space&quot; option. (
 <context>
     <name>ERROR_CODE_EXPLANATION</name>
     <message>
-        <location filename="../../util/common/translator.py" line="474"/>
+        <location filename="../../util/common/translator.py" line="509"/>
         <source>Request blocked, client IP has been banned</source>
         <translation>请求被阻止，客户端IP已被封禁</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="475"/>
+        <location filename="../../util/common/translator.py" line="510"/>
         <source>Paid content requires purchasing</source>
         <translation>付费内容需要购买</translation>
     </message>
@@ -1555,182 +1692,182 @@ If you continue, please disable the &quot;Preallocate file space&quot; option. (
 <context>
     <name>ERROR_MESSAGES</name>
     <message>
-        <location filename="../../util/common/translator.py" line="275"/>
+        <location filename="../../util/common/translator.py" line="300"/>
         <source>An error occurred while running FFmpeg</source>
         <translation>调用 FFmpeg 时发生错误</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="276"/>
+        <location filename="../../util/common/translator.py" line="301"/>
         <source>FFmpeg failed with exit code {code}</source>
         <translation>调用 FFmpeg 时发生错误 ({code})</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="277"/>
+        <location filename="../../util/common/translator.py" line="302"/>
         <source>FFmpeg stopped responding and has been terminated. The output file may be locked by another program (such as antivirus software), or the destination drive may be unavailable.</source>
         <translation>FFmpeg 无响应，已终止。输出文件可能被其他程序（如杀毒软件）占用，或目标磁盘不可用</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="278"/>
+        <location filename="../../util/common/translator.py" line="303"/>
         <source>The previous FFmpeg task has not exited yet. Please try again later.</source>
         <translation>上一个 FFmpeg 任务尚未退出，请稍后重试</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="281"/>
+        <location filename="../../util/common/translator.py" line="306"/>
         <source>The file may have been moved or deleted. Please download it again.</source>
         <translation>文件可能已被移动或删除，请重新下载</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="283"/>
+        <location filename="../../util/common/translator.py" line="308"/>
         <source>Permission denied: cannot write to file</source>
         <translation>没有权限写入文件</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="279"/>
+        <location filename="../../util/common/translator.py" line="304"/>
         <source>The specified file or folder does not exist, you may need to download it again.</source>
         <translation>文件不存在或路径错误，你可能需要重新下载。</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="280"/>
+        <location filename="../../util/common/translator.py" line="305"/>
         <source>File Not Found</source>
         <translation>文件不存在</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="282"/>
+        <location filename="../../util/common/translator.py" line="307"/>
         <source>Insufficient disk space, please free up enough space and try again.</source>
         <translation>磁盘空间不足，请腾出足够的空间后再试</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="284"/>
+        <location filename="../../util/common/translator.py" line="309"/>
         <source>Downloaded file is corrupted, please try downloading again.</source>
         <translation>下载文件已损坏，请重新下载。</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="285"/>
+        <location filename="../../util/common/translator.py" line="310"/>
         <source>Failed to open file</source>
         <translation>无法打开文件</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="286"/>
+        <location filename="../../util/common/translator.py" line="311"/>
         <source>File is in use by another process</source>
         <translation>文件被其他进程占用</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="287"/>
+        <location filename="../../util/common/translator.py" line="312"/>
         <source>Could not create output file</source>
         <translation>无法创建输出文件</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="288"/>
+        <location filename="../../util/common/translator.py" line="313"/>
         <source>Download failed</source>
         <translation>下载失败</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="289"/>
+        <location filename="../../util/common/translator.py" line="314"/>
         <source>Failed to rename file</source>
         <translation>重命名文件失败</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="290"/>
+        <location filename="../../util/common/translator.py" line="315"/>
         <source>Failed to parse download information</source>
         <translation>无法解析下载地址</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="291"/>
+        <location filename="../../util/common/translator.py" line="316"/>
         <source>This item&apos;s type is not recognized, so it cannot be downloaded</source>
         <translation>无法识别该条目的类型，无法下载</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="292"/>
+        <location filename="../../util/common/translator.py" line="317"/>
         <source>Failed to retrieve media information</source>
         <translation>获取媒体信息失败</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="293"/>
+        <location filename="../../util/common/translator.py" line="318"/>
         <source>Login status expired</source>
         <translation>登录状态失效</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="294"/>
+        <location filename="../../util/common/translator.py" line="319"/>
         <source>Invalid Cookies format</source>
         <translation>Cookie 格式不合法</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="295"/>
+        <location filename="../../util/common/translator.py" line="320"/>
         <source>SESSDATA field not found in the pasted Cookies</source>
         <translation>粘贴的 Cookie 中未找到 SESSDATA 字段</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="296"/>
+        <location filename="../../util/common/translator.py" line="321"/>
         <source>Cookies are invalid or expired</source>
         <translation>Cookie 无效或已过期</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="297"/>
+        <location filename="../../util/common/translator.py" line="322"/>
         <source>Your account login status has expired. Please log in again.</source>
         <translation>当前账号登录状态已失效，请重新登录</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="298"/>
+        <location filename="../../util/common/translator.py" line="323"/>
         <source>Failed to retrieve user information</source>
         <translation>获取用户信息失败</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="299"/>
+        <location filename="../../util/common/translator.py" line="324"/>
         <source>Failed to retrieve user avatar</source>
         <translation>获取用户头像失败</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="300"/>
+        <location filename="../../util/common/translator.py" line="325"/>
         <source>Logout failed</source>
-        <translation>注销登录失败</translation>
+        <translation>退出登录失败</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="301"/>
+        <location filename="../../util/common/translator.py" line="326"/>
         <source>An unknown error occurred</source>
         <translation>发生未知错误</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="302"/>
+        <location filename="../../util/common/translator.py" line="327"/>
         <source>Failed to check for updates</source>
         <translation>检查更新失败</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="303"/>
+        <location filename="../../util/common/translator.py" line="328"/>
         <source>FFmpeg processing failed</source>
         <translation>FFmpeg 处理失败</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="304"/>
+        <location filename="../../util/common/translator.py" line="329"/>
         <source>M4A audio file not found for conversion</source>
         <translation>找不到用于转换的 m4a 音频文件</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="305"/>
+        <location filename="../../util/common/translator.py" line="330"/>
         <source>Login Required</source>
         <translation>需要登录</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="306"/>
+        <location filename="../../util/common/translator.py" line="331"/>
         <source>Please log in to your account first.</source>
         <translation>请先登录账号</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="307"/>
+        <location filename="../../util/common/translator.py" line="332"/>
         <source>The b23.tv short link is invalid or has expired.</source>
         <translation>b23.tv短链接无效或已过期。</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="308"/>
+        <location filename="../../util/common/translator.py" line="333"/>
         <source>Invalid link format</source>
         <translation>无效的链接</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="309"/>
+        <location filename="../../util/common/translator.py" line="334"/>
         <source>Parsing stopped</source>
         <translation>已停止解析</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="310"/>
+        <location filename="../../util/common/translator.py" line="335"/>
         <source>An error occurred during parsing, and the process has been stopped. Parsing was completed up to page {page}.
 
 Reminder: Due to Bilibili&apos;s anti-abuse mechanism, parsing too many pages or at too high a frequency may result in failure and IP ban. Please use with caution!
@@ -1743,12 +1880,12 @@ Reminder: Due to Bilibili&apos;s anti-abuse mechanism, parsing too many pages or
 {error}</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="311"/>
+        <location filename="../../util/common/translator.py" line="336"/>
         <source>Failed to obtain the signature key, the request cannot be signed. Please check your network connection and try again.</source>
         <translation>未能获取签名密钥，无法完成请求签名，请检查网络连接后重试</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="314"/>
+        <location filename="../../util/common/translator.py" line="339"/>
         <source>Cannot reach Bilibili</source>
         <translation>无法连接 B 站</translation>
     </message>
@@ -1859,7 +1996,7 @@ Reminder: Due to Bilibili&apos;s anti-abuse mechanism, parsing too many pages or
         <translation>可选段中必须至少包含一个变量</translation>
     </message>
     <message>
-        <location filename="../../gui/dialog/setting/edit_rule.py" line="535"/>
+        <location filename="../../gui/dialog/setting/edit_rule.py" line="550"/>
         <source>Rule name cannot be empty</source>
         <translation>规则名称不能为空</translation>
     </message>
@@ -1870,7 +2007,7 @@ File name: {filename}</source>
 文件名：{filename}</translation>
     </message>
     <message>
-        <location filename="../../gui/dialog/setting/edit_rule.py" line="555"/>
+        <location filename="../../gui/dialog/setting/edit_rule.py" line="570"/>
         <source>Naming Rule Guide</source>
         <translation>简要说明</translation>
     </message>
@@ -1913,22 +2050,32 @@ File name: {filename}</source>
         <translation>命名规则包含非法字符：&lt;&gt;:\&quot;|?* 或控制字符</translation>
     </message>
     <message>
-        <location filename="../../gui/dialog/setting/edit_rule.py" line="503"/>
+        <location filename="../../gui/dialog/setting/edit_rule.py" line="510"/>
+        <source>Format of {name} contains illegal characters: &lt;&gt;:\&quot;|/?* or control characters</source>
+        <translation>{name} 的格式包含非法字符：&lt;&gt;:\&quot;|/?* 或控制字符</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/setting/edit_rule.py" line="515"/>
+        <source>{name} needs a date format, its default output contains &apos;:&apos;</source>
+        <translation>{name} 需要指定日期格式，默认输出中含有冒号 &apos;:&apos;</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/setting/edit_rule.py" line="518"/>
         <source>Invalid naming rule</source>
         <translation>命名规则无效</translation>
     </message>
     <message>
-        <location filename="../../gui/dialog/setting/edit_rule.py" line="538"/>
+        <location filename="../../gui/dialog/setting/edit_rule.py" line="553"/>
         <source>Another rule of this type already uses this name</source>
         <translation>该类型下已有同名规则</translation>
     </message>
     <message>
-        <location filename="../../gui/dialog/setting/edit_rule.py" line="569"/>
+        <location filename="../../gui/dialog/setting/edit_rule.py" line="584"/>
         <source>Copy Variable</source>
         <translation>复制变量</translation>
     </message>
     <message>
-        <location filename="../../gui/dialog/setting/edit_rule.py" line="584"/>
+        <location filename="../../gui/dialog/setting/edit_rule.py" line="599"/>
         <source>Copied: {variable}</source>
         <translation>已复制：{variable}</translation>
     </message>
@@ -1994,47 +2141,47 @@ File name: {filename}</source>
 <context>
     <name>FFmpegSettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="540"/>
+        <location filename="../../gui/component/setting/card.py" line="573"/>
         <source>FFmpeg Settings</source>
         <translation>FFmpeg 设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="540"/>
+        <location filename="../../gui/component/setting/card.py" line="573"/>
         <source>Configure FFmpeg used for merging and converting videos</source>
         <translation>配置用于合并和转换视频的 FFmpeg</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="544"/>
+        <location filename="../../gui/component/setting/card.py" line="577"/>
         <source>Bundled (with app)</source>
         <translation>程序附带</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="544"/>
+        <location filename="../../gui/component/setting/card.py" line="577"/>
         <source>System PATH</source>
         <translation>系统环境变量</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="544"/>
+        <location filename="../../gui/component/setting/card.py" line="577"/>
         <source>Custom path</source>
         <translation>自定义路径</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="545"/>
+        <location filename="../../gui/component/setting/card.py" line="578"/>
         <source>Browse…</source>
         <translation>浏览…</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="547"/>
+        <location filename="../../gui/component/setting/card.py" line="580"/>
         <source>Select the FFmpeg executable to use</source>
         <translation>选择要使用的 FFmpeg 可执行文件</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="547"/>
+        <location filename="../../gui/component/setting/card.py" line="580"/>
         <source>FFmpeg Source</source>
         <translation>FFmpeg 来源</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="548"/>
+        <location filename="../../gui/component/setting/card.py" line="581"/>
         <source>Custom FFmpeg Path</source>
         <translation>自定义 FFmpeg 路径</translation>
     </message>
@@ -2075,6 +2222,24 @@ File name: {filename}</source>
         <location filename="../../gui/component/widget/flyout.py" line="252"/>
         <source>History</source>
         <translation>历史记录</translation>
+    </message>
+</context>
+<context>
+    <name>FilterFlyoutWidget</name>
+    <message>
+        <location filename="../../gui/component/download_list/top_widget.py" line="156"/>
+        <source>Status</source>
+        <translation>状态</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/download_list/top_widget.py" line="165"/>
+        <source>Type</source>
+        <translation>类型</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/download_list/top_widget.py" line="172"/>
+        <source>Reset</source>
+        <translation>重置</translation>
     </message>
 </context>
 <context>
@@ -2146,27 +2311,27 @@ File name: {filename}</source>
 <context>
     <name>FragmentChip</name>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="357"/>
+        <location filename="../../gui/component/rule_builder.py" line="355"/>
         <source>(empty)</source>
         <translation>（空）</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="392"/>
+        <location filename="../../gui/component/rule_builder.py" line="390"/>
         <source>Edit</source>
         <translation>编辑</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="395"/>
+        <location filename="../../gui/component/rule_builder.py" line="393"/>
         <source>Move left</source>
         <translation>左移</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="399"/>
+        <location filename="../../gui/component/rule_builder.py" line="397"/>
         <source>Move right</source>
         <translation>右移</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="403"/>
+        <location filename="../../gui/component/rule_builder.py" line="401"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
@@ -2174,77 +2339,77 @@ File name: {filename}</source>
 <context>
     <name>FragmentEditView</name>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="121"/>
+        <location filename="../../gui/component/rule_builder.py" line="122"/>
         <source>Custom format</source>
         <translation>自定义格式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="126"/>
+        <location filename="../../gui/component/rule_builder.py" line="127"/>
         <source>The prefix and suffix disappear together with the variable</source>
         <translation>变量为空时，前缀与后缀一并消失</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="91"/>
+        <location filename="../../gui/component/rule_builder.py" line="92"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="74"/>
+        <location filename="../../gui/component/rule_builder.py" line="75"/>
         <source>Edit fragment</source>
         <translation>编辑片段</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="76"/>
+        <location filename="../../gui/component/rule_builder.py" line="77"/>
         <source>Move left</source>
         <translation>左移</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="77"/>
+        <location filename="../../gui/component/rule_builder.py" line="78"/>
         <source>Move right</source>
         <translation>右移</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="129"/>
+        <location filename="../../gui/component/rule_builder.py" line="130"/>
         <source>Variable</source>
         <translation>变量</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="130"/>
+        <location filename="../../gui/component/rule_builder.py" line="131"/>
         <source>Format</source>
         <translation>格式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="132"/>
+        <location filename="../../gui/component/rule_builder.py" line="133"/>
         <source>Prefix</source>
         <translation>前缀</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="133"/>
+        <location filename="../../gui/component/rule_builder.py" line="134"/>
         <source>Suffix</source>
         <translation>后缀</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="111"/>
+        <location filename="../../gui/component/rule_builder.py" line="112"/>
         <source>Text</source>
         <translation>文字</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="195"/>
+        <location filename="../../gui/component/rule_builder.py" line="196"/>
         <source>Other available variables</source>
         <translation>其余可用变量</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="216"/>
+        <location filename="../../gui/component/rule_builder.py" line="217"/>
         <source>Not available for this variable</source>
         <translation>该变量没有可选格式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="225"/>
+        <location filename="../../gui/component/rule_builder.py" line="226"/>
         <source>As is</source>
         <translation>原样</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="229"/>
+        <location filename="../../gui/component/rule_builder.py" line="230"/>
         <source>Custom…</source>
         <translation>自定义…</translation>
     </message>
@@ -2473,58 +2638,58 @@ Message:
 <context>
     <name>MCPSettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="875"/>
+        <location filename="../../gui/component/setting/card.py" line="916"/>
         <source>MCP Server</source>
         <translation>MCP 服务器</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="875"/>
+        <location filename="../../gui/component/setting/card.py" line="916"/>
         <source>Let AI clients parse links and manage downloads through the Model Context Protocol</source>
         <translation>让 AI 客户端通过 Model Context Protocol 解析链接并管理下载任务</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="888"/>
-        <location filename="../../gui/component/setting/card.py" line="894"/>
+        <location filename="../../gui/component/setting/card.py" line="929"/>
+        <location filename="../../gui/component/setting/card.py" line="935"/>
         <source>Copy</source>
         <translation>复制</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="889"/>
+        <location filename="../../gui/component/setting/card.py" line="930"/>
         <source>Regenerate</source>
         <translation>重新生成</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="898"/>
+        <location filename="../../gui/component/setting/card.py" line="939"/>
         <source>HTTP (Claude Code, etc.)</source>
         <translation>HTTP 直连（Claude Code 等）</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="901"/>
+        <location filename="../../gui/component/setting/card.py" line="942"/>
         <source>stdio (Claude Desktop, etc.)</source>
         <translation>stdio 桥接（Claude Desktop 等）</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="914"/>
+        <location filename="../../gui/component/setting/card.py" line="955"/>
         <source>Enable MCP Server</source>
         <translation>启用 MCP 服务器</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="914"/>
+        <location filename="../../gui/component/setting/card.py" line="955"/>
         <source>Listen on the local loopback address only. Disabled by default.</source>
         <translation>仅监听本地回环地址，默认关闭</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="915"/>
+        <location filename="../../gui/component/setting/card.py" line="956"/>
         <source>Status</source>
         <translation>状态</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="916"/>
+        <location filename="../../gui/component/setting/card.py" line="957"/>
         <source>Port</source>
         <translation>端口</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="916"/>
+        <location filename="../../gui/component/setting/card.py" line="957"/>
         <source>Takes effect after the server restarts</source>
         <translation>重启服务器后生效</translation>
     </message>
@@ -2537,72 +2702,72 @@ Message:
         <translation type="vanished">允许 AI 客户端创建、暂停和取消下载任务，关闭后仅提供只读功能</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="917"/>
+        <location filename="../../gui/component/setting/card.py" line="958"/>
         <source>Access Token</source>
         <translation>访问令牌</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="917"/>
+        <location filename="../../gui/component/setting/card.py" line="958"/>
         <source>Required by every request. Treat it like a password.</source>
         <translation>每次请求都需要提供，请像密码一样妥善保管</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="918"/>
+        <location filename="../../gui/component/setting/card.py" line="959"/>
         <source>Client Configuration</source>
         <translation>客户端配置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="918"/>
+        <location filename="../../gui/component/setting/card.py" line="959"/>
         <source>Copy a ready-to-use MCP client configuration</source>
         <translation>复制可直接使用的 MCP 客户端配置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="922"/>
+        <location filename="../../gui/component/setting/card.py" line="963"/>
         <source>View Documentation</source>
         <translation>查看帮助文档</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="941"/>
+        <location filename="../../gui/component/setting/card.py" line="982"/>
         <source>Disabled</source>
         <translation>已关闭</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="944"/>
+        <location filename="../../gui/component/setting/card.py" line="985"/>
         <source>Listening on 127.0.0.1:{port}</source>
         <translation>正在监听 127.0.0.1:{port}</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="947"/>
+        <location filename="../../gui/component/setting/card.py" line="988"/>
         <source>Failed to start: {error}</source>
         <translation>启动失败：{error}</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="950"/>
+        <location filename="../../gui/component/setting/card.py" line="991"/>
         <source>Not running</source>
         <translation>未运行</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="977"/>
+        <location filename="../../gui/component/setting/card.py" line="1018"/>
         <source>Access token copied</source>
         <translation>已复制访问令牌</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="981"/>
+        <location filename="../../gui/component/setting/card.py" line="1022"/>
         <source>Regenerate Access Token</source>
         <translation>重新生成访问令牌</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="982"/>
+        <location filename="../../gui/component/setting/card.py" line="1023"/>
         <source>Existing AI clients will stop working until they are reconfigured with the new token. Continue?</source>
         <translation>现有 AI 客户端将无法继续使用，需要使用新令牌重新配置。是否继续？</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="995"/>
+        <location filename="../../gui/component/setting/card.py" line="1036"/>
         <source>Access token regenerated</source>
         <translation>已重新生成访问令牌</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="1004"/>
+        <location filename="../../gui/component/setting/card.py" line="1045"/>
         <source>Client configuration copied</source>
         <translation>已复制客户端配置</translation>
     </message>
@@ -2622,7 +2787,7 @@ Note: Videos protected by DRM can only be downloaded up to 1080P; higher qualiti
 注意：受 DRM 加密保护的视频最高仅支持下载 1080P 画质，更高画质不可用。</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="379"/>
+        <location filename="../../util/common/translator.py" line="406"/>
         <source>The media info shown here comes from a single video in the parsed results: the one the link points to, or the first one when the link doesn&apos;t point to a specific video. If that video&apos;s media info cannot be retrieved—charge-exclusive or paid content, for example—another video is used instead. &quot;Source Video&quot; above shows which one it came from.
 
 If multiple videos are available, this information may not exactly match the one you download—use it for reference only.
@@ -2642,7 +2807,7 @@ Note: Videos protected by DRM can only be downloaded up to 1080P; higher qualiti
 <context>
     <name>MEDIA_OPTIONS_GUIDE</name>
     <message>
-        <location filename="../../util/common/translator.py" line="389"/>
+        <location filename="../../util/common/translator.py" line="416"/>
         <source>Media options control how video and audio streams are downloaded and whether they are automatically merged after download.
 Videos on Bilibili typically store and transmit video and audio streams separately. During download, both parts must be fetched individually and can then be merged into a complete video file using FFmpeg. These settings determine which streams to download and whether to keep the original unmerged files.
 
@@ -2662,100 +2827,144 @@ B站的视频通常将视频流和音频流分开存储和传输，下载时需�
     </message>
 </context>
 <context>
+    <name>MEDIA_TYPE_BADGE</name>
+    <message>
+        <location filename="../../util/common/translator.py" line="101"/>
+        <source>Video</source>
+        <translation>视频</translation>
+    </message>
+    <message>
+        <location filename="../../util/common/translator.py" line="102"/>
+        <source>Interactive</source>
+        <translation>互动</translation>
+    </message>
+    <message>
+        <location filename="../../util/common/translator.py" line="103"/>
+        <source>Film &amp; TV</source>
+        <translation>影视</translation>
+    </message>
+    <message>
+        <location filename="../../util/common/translator.py" line="104"/>
+        <source>Course</source>
+        <translation>课程</translation>
+    </message>
+    <message>
+        <location filename="../../util/common/translator.py" line="105"/>
+        <source>Audio</source>
+        <translation>音频</translation>
+    </message>
+</context>
+<context>
+    <name>MERGE_PARALLEL_GUIDE</name>
+    <message>
+        <location filename="../../util/common/translator.py" line="489"/>
+        <source>After a download finishes, FFmpeg merges the video and audio streams into the final file. This step mainly reads and writes the disk, and converting to MP3 also uses a lot of CPU.
+
+It is strongly recommended to keep this at 1 (one task at a time). Running several FFmpeg processes at once makes them compete for the same disk, so merging usually does not get faster overall, and the system may become sluggish or even unresponsive.
+
+Only consider a higher value if the download folder is on a fast SSD and your computer stays responsive while merging.</source>
+        <translation>下载完成后，FFmpeg 会将视频流与音频流合并为最终文件。这一步主要是磁盘读写，转换为 MP3 时还会占用大量 CPU。
+
+强烈建议保持为 1（逐个处理）。同时运行多个 FFmpeg 进程会争抢同一块磁盘，整体合并速度通常并不会更快，还可能导致系统卡顿甚至无响应。
+
+只有当下载目录位于高速 SSD 上、且合并期间电脑依然流畅时，才考虑调高此数值。</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="69"/>
+        <location filename="../../gui/interface/main_window.py" line="63"/>
         <source>Parser</source>
         <translation>解析</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="75"/>
+        <location filename="../../gui/interface/main_window.py" line="69"/>
         <source>Downloads</source>
         <translation>下载</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="86"/>
+        <location filename="../../gui/interface/main_window.py" line="80"/>
         <source>Favorites</source>
         <translation>收藏</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="95"/>
+        <location filename="../../gui/interface/main_window.py" line="89"/>
         <source>About</source>
         <translation>关于</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="113"/>
+        <location filename="../../gui/interface/main_window.py" line="107"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="452"/>
+        <location filename="../../gui/interface/main_window.py" line="480"/>
         <source>Welcome to Bili23 Downloader</source>
         <translation>欢迎使用 Bili23 Downloader</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="453"/>
+        <location filename="../../gui/interface/main_window.py" line="481"/>
         <source>It is recommended to read the user guide and FAQs when using for the first time, to help you get started quickly and make full use of all features.</source>
         <translation>首次使用时建议先查看使用说明和常见问题，帮助你更快上手并充分利用各项功能。</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="456"/>
+        <location filename="../../gui/interface/main_window.py" line="484"/>
         <source>View</source>
         <translation>查看</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="457"/>
+        <location filename="../../gui/interface/main_window.py" line="485"/>
         <source>Skip</source>
         <translation>跳过</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="469"/>
+        <location filename="../../gui/interface/main_window.py" line="497"/>
         <source>Log in to your account</source>
         <translation>登录账号</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="470"/>
+        <location filename="../../gui/interface/main_window.py" line="498"/>
         <source>Click the avatar to log in to your Bilibili account. 
 Download functionality will be limited if you&apos;re not logged in.</source>
         <translation>点击头像登录哔哩哔哩账号，未登录状态下下载功能将受限</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="679"/>
+        <location filename="../../gui/interface/main_window.py" line="668"/>
         <source>Download Directory Invalid</source>
         <translation>下载目录无效</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="680"/>
+        <location filename="../../gui/interface/main_window.py" line="669"/>
         <source>The current download directory is inaccessible or lacks write permissions. Please reset it.</source>
         <translation>当前下载目录无法访问或没有写入权限，请重新设置。</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="689"/>
+        <location filename="../../gui/interface/main_window.py" line="678"/>
         <source>FFmpeg Not Found</source>
         <translation>未找到 FFmpeg</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="690"/>
+        <location filename="../../gui/interface/main_window.py" line="679"/>
         <source>No FFmpeg executable found. Please ensure FFmpeg is installed and configured correctly.</source>
         <translation>未找到 FFmpeg 可执行文件。请确保已正确安装并配置 FFmpeg。</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="708"/>
+        <location filename="../../gui/interface/main_window.py" line="697"/>
         <source>Naming Rules Were Reset</source>
         <translation>命名规则已重置</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="709"/>
+        <location filename="../../gui/interface/main_window.py" line="698"/>
         <source>The built-in naming rules changed in this version, so all of your naming rules have been reset to the defaults. Please set them up again.</source>
         <translation>此版本修改了内置命名规则，你的命名规则已全部重置为默认值，请重新设置。</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="718"/>
+        <location filename="../../gui/interface/main_window.py" line="707"/>
         <source>Login Required</source>
         <translation>需要登录</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/main_window.py" line="719"/>
+        <location filename="../../gui/interface/main_window.py" line="708"/>
         <source>Please log in to your account first.</source>
         <translation>请先登录账号</translation>
     </message>
@@ -2902,87 +3111,87 @@ Download functionality will be limited if you&apos;re not logged in.</source>
 <context>
     <name>MediaOptionsCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="573"/>
+        <location filename="../../gui/component/setting/card.py" line="606"/>
         <source>Media Options</source>
         <translation>媒体选项</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="573"/>
+        <location filename="../../gui/component/setting/card.py" line="606"/>
         <source>Configure download behavior for video and audio streams</source>
         <translation>设置视频和音频流的下载行为</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="584"/>
+        <location filename="../../gui/component/setting/card.py" line="617"/>
         <source>Both</source>
         <translation>全部</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="584"/>
+        <location filename="../../gui/component/setting/card.py" line="617"/>
         <source>Video Only</source>
         <translation>仅视频</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="584"/>
+        <location filename="../../gui/component/setting/card.py" line="617"/>
         <source>Audio Only</source>
         <translation>仅音频</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="586"/>
+        <location filename="../../gui/component/setting/card.py" line="619"/>
         <source>Download standalone video stream</source>
         <translation>下载独立视频流</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="589"/>
+        <location filename="../../gui/component/setting/card.py" line="622"/>
         <source>Keep the unmerged stream files in addition to the merged one</source>
         <translation>合并后额外保留合并前的原始文件</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="590"/>
+        <location filename="../../gui/component/setting/card.py" line="623"/>
         <source>Choose which original file to keep</source>
         <translation>选择留下哪一份原始文件</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="587"/>
+        <location filename="../../gui/component/setting/card.py" line="620"/>
         <source>Download standalone audio stream</source>
         <translation>下载独立音频流</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="590"/>
+        <location filename="../../gui/component/setting/card.py" line="623"/>
         <source>Original file type to keep</source>
         <translation>要保留的原始文件类型</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="592"/>
+        <location filename="../../gui/component/setting/card.py" line="625"/>
         <source>About Media Options</source>
         <translation>有关媒体选项的说明</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="604"/>
+        <location filename="../../gui/component/setting/card.py" line="637"/>
         <source>Instructions</source>
         <translation>说明</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="588"/>
+        <location filename="../../gui/component/setting/card.py" line="621"/>
         <source>Merge video and audio</source>
         <translation>合并视频和音频</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="586"/>
+        <location filename="../../gui/component/setting/card.py" line="619"/>
         <source>Turn this off to download the audio track only</source>
         <translation>仅下载音频时请关闭此项</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="587"/>
+        <location filename="../../gui/component/setting/card.py" line="620"/>
         <source>Turning this off leaves the downloaded video silent</source>
         <translation>关闭后下载的视频会没有声音</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="588"/>
+        <location filename="../../gui/component/setting/card.py" line="621"/>
         <source>Turning this off saves video and audio as two separate files</source>
         <translation>关闭后视频和音频会存成两个文件</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="589"/>
+        <location filename="../../gui/component/setting/card.py" line="622"/>
         <source>Keep original files</source>
         <translation>保留原始文件</translation>
     </message>
@@ -3017,22 +3226,22 @@ To get a single complete video file, please enable &quot;Merge video and audio&q
 <context>
     <name>MetadataSettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="413"/>
+        <location filename="../../gui/component/setting/card.py" line="454"/>
         <source>Metadata Download Settings</source>
         <translation>元数据下载设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="413"/>
+        <location filename="../../gui/component/setting/card.py" line="454"/>
         <source>Adjust metadata download settings</source>
         <translation>调整元数据下载设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="423"/>
+        <location filename="../../gui/component/setting/card.py" line="464"/>
         <source>Download Metadata</source>
         <translation>下载元数据</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="424"/>
+        <location filename="../../gui/component/setting/card.py" line="465"/>
         <source>Metadata Format</source>
         <translation>元数据格式</translation>
     </message>
@@ -3188,7 +3397,7 @@ For advanced usage, see the help documentation.</source>
 更多高级用法，请参考帮助文档</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="400"/>
+        <location filename="../../util/common/translator.py" line="427"/>
         <source>Build the folder structure and file name visually: each row is one folder level, and the last row is the file name.
 
 Basics:
@@ -3222,7 +3431,7 @@ For advanced usage, see the help documentation.</source>
 <context>
     <name>NUMBERING_GUIDE</name>
     <message>
-        <location filename="../../util/common/translator.py" line="445"/>
+        <location filename="../../util/common/translator.py" line="472"/>
         <source>This setting affects the value of the {number} variable in the naming rule. By default, the program’s preset naming rule does not include {number}. If you want to use numbering, please add {number} to your naming rule first.
 
 The meaning of each &quot;Numbering Mode&quot; option is as follows:
@@ -3269,69 +3478,185 @@ The meaning of each &quot;Numbering Mode&quot; option is as follows:
     </message>
 </context>
 <context>
+    <name>NetworkErrorDialog</name>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="42"/>
+        <source>Error details: {message}</source>
+        <translation>错误详情：{message}</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="49"/>
+        <source>Open Proxy Settings</source>
+        <translation>打开代理设置</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="50"/>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="60"/>
+        <source>Unable to connect through the proxy</source>
+        <translation>无法通过代理连接</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="63"/>
+        <source>Request blocked by Bilibili&apos;s risk control</source>
+        <translation>请求被 B 站风控拦截</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="65"/>
+        <source>Network connection failed</source>
+        <translation>网络连接失败</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="66"/>
+        <source>Unable to connect to the Bilibili server.</source>
+        <translation>无法连接到 B 站服务器。</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="67"/>
+        <location filename="../../gui/dialog/misc/network_error.py" line="98"/>
+        <location filename="../../gui/dialog/misc/network_error.py" line="109"/>
+        <source>What you can do:</source>
+        <translation>你可以尝试：</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="68"/>
+        <source>1. Check that your network connection is working</source>
+        <translation>1. 检查网络连接是否正常</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="69"/>
+        <source>2. Check whether a firewall or security software is blocking this program</source>
+        <translation>2. 检查防火墙或安全软件是否拦截了本程序</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="70"/>
+        <source>3. If your network can only access the Internet through a proxy, configure it in Settings → Advanced → Proxy Mode</source>
+        <translation>3. 如果你的网络需要通过代理才能上网，请在「设置 → 高级 → 代理模式」中进行配置</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="76"/>
+        <source>The program is connecting through the manually configured proxy, but the connection failed. The proxy server may be offline, or its address or port may be incorrect.</source>
+        <translation>程序正在通过手动设置的代理连接，但连接失败。代理服务器可能未运行，或者地址、端口填写有误。</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="80"/>
+        <source>1. Make sure the proxy server is running, then parse again</source>
+        <translation>1. 确认代理服务器正在运行，然后重新解析</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="81"/>
+        <source>2. Check the proxy server address and port in Settings → Advanced → Proxy Mode, or choose &quot;Do not use proxy&quot; there. The change takes effect after restarting the program</source>
+        <translation>2. 在「设置 → 高级 → 代理模式」中检查代理服务器的地址和端口，或者改为「不使用代理」，重启程序后生效</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="87"/>
+        <source>By default the program follows the system proxy, but the connection through it failed. This usually means the proxy software has been closed or its port has changed, while the system proxy setting is still in effect.</source>
+        <translation>程序默认跟随系统代理，但通过系统代理连接失败。这通常是因为代理软件已经退出或更换了端口，而系统代理设置仍然生效。</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="91"/>
+        <source>1. Start the proxy software, then parse again</source>
+        <translation>1. 启动代理软件，然后重新解析</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="92"/>
+        <source>2. If you don&apos;t need a proxy, go to Settings → Advanced → Proxy Mode and choose &quot;Do not use proxy&quot;. The change takes effect after restarting the program</source>
+        <translation>2. 如果不需要代理，请在「设置 → 高级 → 代理模式」中选择「不使用代理」，重启程序后生效</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="96"/>
+        <location filename="../../gui/dialog/misc/network_error.py" line="106"/>
+        <source>Proxy server: {address}</source>
+        <translation>代理服务器：{address}</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="102"/>
+        <source>Bilibili has flagged requests from your current network environment and temporarily blocked access. This usually happens when too many requests are sent in a short time, or when your IP address has been flagged.</source>
+        <translation>B 站判定当前网络环境的请求异常，暂时拒绝了访问。这通常是因为短时间内请求过于频繁，或者当前 IP 已被 B 站标记。</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="110"/>
+        <source>1. Switch to a different network environment, such as a mobile hotspot, or restart your router to get a new IP address</source>
+        <translation>1. 更换网络环境，例如切换到手机热点，或者重启路由器以更换 IP</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="111"/>
+        <source>2. Wait a while before parsing again, and avoid parsing too frequently</source>
+        <translation>2. 等待一段时间后再重新解析，并避免频繁解析</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/network_error.py" line="116"/>
+        <source>3. Requests are currently sent through a proxy, whose IP address may have been flagged. Switch to another proxy node, or choose &quot;Do not use proxy&quot; in Settings → Advanced → Proxy Mode. The change takes effect after restarting the program</source>
+        <translation>3. 当前请求经过代理，代理的 IP 可能已被标记。请切换其他代理节点，或者在「设置 → 高级 → 代理模式」中改为「不使用代理」，重启程序后生效</translation>
+    </message>
+</context>
+<context>
     <name>NumberSettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="428"/>
+        <location filename="../../gui/component/setting/card.py" line="469"/>
         <source>Numbering</source>
         <translation>编号设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="428"/>
+        <location filename="../../gui/component/setting/card.py" line="469"/>
         <source>Configure how the {number} variable is formatted</source>
         <translation>配置 {number} 变量的格式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="435"/>
+        <location filename="../../gui/component/setting/card.py" line="476"/>
         <source>Sequential numbering starting from 1 per batch</source>
         <translation>每批次从1开始顺序编号</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="436"/>
+        <location filename="../../gui/component/setting/card.py" line="477"/>
         <source>Use the index from the parse list</source>
         <translation>使用解析列表中的序号</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="437"/>
+        <location filename="../../gui/component/setting/card.py" line="478"/>
         <source>Global sequential numbering</source>
         <translation>全局顺序编号</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="445"/>
+        <location filename="../../gui/component/setting/card.py" line="486"/>
         <source>Numbering Mode</source>
         <translation>编号方式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="446"/>
+        <location filename="../../gui/component/setting/card.py" line="487"/>
         <source>Select how the {number} variable is formatted and incremented</source>
         <translation>选择 {number} 变量的格式化方式和递增方式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="452"/>
+        <location filename="../../gui/component/setting/card.py" line="493"/>
         <source>Global Sequential Starting Number</source>
         <translation>全局顺序起始编号</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="457"/>
+        <location filename="../../gui/component/setting/card.py" line="498"/>
         <source>About Numbering Settings</source>
         <translation>有关编号设置的说明</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="464"/>
+        <location filename="../../gui/component/setting/card.py" line="505"/>
         <source>Instructions</source>
         <translation>说明</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="480"/>
+        <location filename="../../gui/component/setting/card.py" line="521"/>
         <source>Set global sequential starting number. Current: {current}</source>
         <translation>设置全局顺序的起始编号，当前值：{current}</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="486"/>
+        <location filename="../../gui/component/setting/card.py" line="527"/>
         <source>Customize Global Sequential Starting Number</source>
         <translation>自定义全局顺序起始编号</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="441"/>
+        <location filename="../../gui/component/setting/card.py" line="482"/>
         <source>Customize…</source>
         <translation>自定义…</translation>
     </message>
@@ -3339,84 +3664,84 @@ The meaning of each &quot;Numbering Mode&quot; option is as follows:
 <context>
     <name>OtherAdvancedSettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="782"/>
+        <location filename="../../gui/component/setting/card.py" line="828"/>
         <source>Other Advanced Settings</source>
         <translation>其他高级设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="782"/>
+        <location filename="../../gui/component/setting/card.py" line="828"/>
         <source>Configure other advanced settings</source>
         <translation>配置其他高级设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="786"/>
+        <location filename="../../gui/component/setting/card.py" line="832"/>
         <source>Customize…</source>
         <translation>自定义…</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="787"/>
+        <location filename="../../gui/component/setting/card.py" line="833"/>
         <source>Configure</source>
         <translation>配置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="790"/>
+        <location filename="../../gui/component/setting/card.py" line="836"/>
         <source>Import Config</source>
         <translation>导入配置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="791"/>
+        <location filename="../../gui/component/setting/card.py" line="837"/>
         <source>Export Config</source>
         <translation>导出配置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="792"/>
-        <location filename="../../gui/component/setting/card.py" line="854"/>
+        <location filename="../../gui/component/setting/card.py" line="838"/>
+        <location filename="../../gui/component/setting/card.py" line="895"/>
         <source>Reset Config</source>
         <translation>重置配置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="793"/>
+        <location filename="../../gui/component/setting/card.py" line="839"/>
         <source>Open Config Directory</source>
         <translation>打开配置目录</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="797"/>
+        <location filename="../../gui/component/setting/card.py" line="843"/>
         <source>Custom User-Agent</source>
         <translation>自定义 User-Agent</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="797"/>
+        <location filename="../../gui/component/setting/card.py" line="843"/>
         <source>Set a custom User-Agent string for network requests</source>
         <translation>为网络请求设置自定义 User-Agent 字符串</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="798"/>
+        <location filename="../../gui/component/setting/card.py" line="844"/>
         <source>Config File Settings</source>
         <translation>配置文件设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="798"/>
+        <location filename="../../gui/component/setting/card.py" line="844"/>
         <source>Import/export configuration files or reset to defaults</source>
         <translation>导入/导出配置文件或重置为默认值</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="814"/>
+        <location filename="../../gui/component/setting/card.py" line="860"/>
         <source>Import Config File</source>
         <translation>导入配置文件</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="816"/>
-        <location filename="../../gui/component/setting/card.py" line="838"/>
+        <location filename="../../gui/component/setting/card.py" line="862"/>
+        <location filename="../../gui/component/setting/card.py" line="881"/>
         <source>Config Files (*.json)</source>
         <translation>配置文件 (*.json)</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="836"/>
+        <location filename="../../gui/component/setting/card.py" line="879"/>
         <source>Export Config File</source>
         <translation>导出配置文件</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="855"/>
+        <location filename="../../gui/component/setting/card.py" line="896"/>
         <source>Are you sure you want to reset all settings to their default values? This action cannot be undone.</source>
         <translation>确定要将所有设置恢复为默认值吗？此操作无法撤销。</translation>
     </message>
@@ -3424,7 +3749,7 @@ The meaning of each &quot;Numbering Mode&quot; option is as follows:
 <context>
     <name>PREALLOCATE_GUIDE</name>
     <message>
-        <location filename="../../util/common/translator.py" line="456"/>
+        <location filename="../../util/common/translator.py" line="483"/>
         <source>Preallocating file space can improve download performance, especially for large files. When enabled, the program will allocate the required disk space before the download starts, reducing performance overhead caused by repeatedly expanding the file during download and minimizing disk fragmentation.
 
 Note: If the download path is on an external storage device such as a USB drive, and the file system does not support sparse files (e.g., FAT32 or exFAT), please disable this feature—otherwise, the program may become unresponsive.</source>
@@ -3436,7 +3761,7 @@ Note: If the download path is on an external storage device such as a USB drive,
 <context>
     <name>PRIORITY_GUIDE</name>
     <message>
-        <location filename="../../util/common/translator.py" line="439"/>
+        <location filename="../../util/common/translator.py" line="466"/>
         <source>The program will attempt downloads in the order of your configured priority. The actual video quality, audio quality, or codec you can download still depends on what is available in the video itself—priority only determines which option is tried first among multiple available choices.
 
 For example, if you set the video quality priority to 720P &gt; 1080P &gt; 4K, the program will first try to download 720P; if 720P is unavailable, it will then try 1080P and then 4K in sequence.</source>
@@ -3448,7 +3773,7 @@ For example, if you set the video quality priority to 720P &gt; 1080P &gt; 4K, t
 <context>
     <name>PRIVACY_POLICY</name>
     <message>
-        <location filename="../../util/common/translator.py" line="429"/>
+        <location filename="../../util/common/translator.py" line="456"/>
         <source>&lt;html&gt;This software is a local desktop application. &lt;b&gt;It does not collect, analyze, or upload your browsing behavior, download history, or any other usage data to the developer or any third party.&lt;/b&gt;
 &lt;br&gt;&lt;br&gt;
 Login credentials (cookies) obtained through your own Bilibili account are &lt;b&gt;stored only on your local device&lt;/b&gt; and are used solely to access content you are authorized to view. Download tasks, application settings, and logs are likewise saved only in local files on your device and are never transmitted elsewhere.
@@ -3514,121 +3839,131 @@ This software contains no advertisements, trackers, or analytics SDKs of any kin
 <context>
     <name>ParseHistoryDialog</name>
     <message>
-        <location filename="../../gui/dialog/misc/parse_history.py" line="25"/>
+        <location filename="../../gui/dialog/misc/parse_history.py" line="27"/>
         <source>Parse History</source>
         <translation>解析记录</translation>
     </message>
     <message>
-        <location filename="../../gui/dialog/misc/parse_history.py" line="27"/>
+        <location filename="../../gui/dialog/misc/parse_history.py" line="29"/>
         <source>Only the latest 100 records are kept.</source>
         <translation>仅保留最近 100 条记录</translation>
     </message>
     <message>
-        <location filename="../../gui/dialog/misc/parse_history.py" line="32"/>
+        <location filename="../../gui/dialog/misc/parse_history.py" line="34"/>
         <source>Clear History</source>
         <translation>清除记录</translation>
     </message>
     <message>
-        <location filename="../../gui/dialog/misc/parse_history.py" line="56"/>
+        <location filename="../../gui/dialog/misc/parse_history.py" line="42"/>
+        <source>Search title or URL...</source>
+        <translation>搜索标题或链接...</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/parse_history.py" line="74"/>
         <source>No.</source>
         <translation>序号</translation>
     </message>
     <message>
-        <location filename="../../gui/dialog/misc/parse_history.py" line="57"/>
+        <location filename="../../gui/dialog/misc/parse_history.py" line="75"/>
         <source>Title</source>
         <translation>标题</translation>
     </message>
     <message>
-        <location filename="../../gui/dialog/misc/parse_history.py" line="58"/>
+        <location filename="../../gui/dialog/misc/parse_history.py" line="76"/>
         <source>Type</source>
         <translation>类型</translation>
     </message>
     <message>
-        <location filename="../../gui/dialog/misc/parse_history.py" line="59"/>
+        <location filename="../../gui/dialog/misc/parse_history.py" line="77"/>
         <source>Parse Time</source>
         <translation>解析时间</translation>
     </message>
     <message>
-        <location filename="../../gui/dialog/misc/parse_history.py" line="60"/>
+        <location filename="../../gui/dialog/misc/parse_history.py" line="78"/>
         <source>Actions</source>
         <translation>操作</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/misc/parse_history.py" line="134"/>
+        <source>All Types</source>
+        <translation>全部类型</translation>
     </message>
 </context>
 <context>
     <name>ParseInterface</name>
     <message>
-        <location filename="../../gui/interface/parse.py" line="90"/>
+        <location filename="../../gui/interface/parse.py" line="93"/>
         <source>Paste and Parse</source>
         <translation>粘贴并解析</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/parse.py" line="94"/>
+        <location filename="../../gui/interface/parse.py" line="97"/>
         <source>Link / av / BV / ep / ss / md / Favorites / Profile</source>
         <translation>链接 / av / BV / ep / ss / md / 收藏夹 / 个人空间</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/parse.py" line="99"/>
+        <location filename="../../gui/interface/parse.py" line="102"/>
         <source>Parse</source>
         <translation>解析</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/parse.py" line="103"/>
+        <location filename="../../gui/interface/parse.py" line="106"/>
         <source>Batch Parse</source>
         <translation>批量解析</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/parse.py" line="114"/>
+        <location filename="../../gui/interface/parse.py" line="117"/>
         <source>Parsing History</source>
         <translation>解析记录</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/parse.py" line="118"/>
+        <location filename="../../gui/interface/parse.py" line="121"/>
         <source>Batch Select</source>
         <translation>批量选择</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/parse.py" line="122"/>
+        <location filename="../../gui/interface/parse.py" line="125"/>
         <source>Download Options</source>
         <translation>下载选项</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/parse.py" line="137"/>
+        <location filename="../../gui/interface/parse.py" line="140"/>
         <source>Download Selected Items</source>
         <translation>下载所选项目</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/parse.py" line="358"/>
+        <location filename="../../gui/interface/parse.py" line="365"/>
         <source>Parse Failed</source>
         <translation>解析失败</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/parse.py" line="110"/>
+        <location filename="../../gui/interface/parse.py" line="113"/>
         <source>Search</source>
         <translation>搜索</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/parse.py" line="439"/>
+        <location filename="../../gui/interface/parse.py" line="467"/>
         <source>{category_name} ({selected_count} selected, {total_count} total)</source>
         <translation>{category_name}（已选择 {selected_count} 项，共 {total_count} 项）</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/parse.py" line="445"/>
-        <location filename="../../gui/interface/parse.py" line="717"/>
+        <location filename="../../gui/interface/parse.py" line="473"/>
+        <location filename="../../gui/interface/parse.py" line="745"/>
         <source>{category_name} ({total_count} total)</source>
         <translation>{category_name}（共 {total_count} 项）</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/parse.py" line="742"/>
+        <location filename="../../gui/interface/parse.py" line="770"/>
         <source>Auto-parse Pagination</source>
         <translation>自动解析分页</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/parse.py" line="743"/>
+        <location filename="../../gui/interface/parse.py" line="771"/>
         <source>Click here to automatically parse all pages.</source>
         <translation>点击此处可进行自动解析分页操作</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/parse.py" line="836"/>
+        <location filename="../../gui/interface/parse.py" line="864"/>
         <source>Skipped duplicate download: {task_title}</source>
         <translation>已跳过重复下载的任务：{task_title}</translation>
     </message>
@@ -3654,6 +3989,11 @@ This software contains no advertisements, trackers, or analytics SDKs of any kin
         <location filename="../../gui/dialog/setting/parse_list.py" line="30"/>
         <source>Show floating command bar</source>
         <translation>显示悬浮命令栏</translation>
+    </message>
+    <message>
+        <location filename="../../gui/dialog/setting/parse_list.py" line="33"/>
+        <source>Mark items found in download history</source>
+        <translation>标记下载记录中已有的项目</translation>
     </message>
 </context>
 <context>
@@ -3734,59 +4074,59 @@ This software contains no advertisements, trackers, or analytics SDKs of any kin
 <context>
     <name>ParsingSettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="701"/>
+        <location filename="../../gui/component/setting/card.py" line="734"/>
         <source>Parsing Settings</source>
         <translation>解析设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="701"/>
+        <location filename="../../gui/component/setting/card.py" line="734"/>
         <source>Configure clipboard monitoring, parse history, and parse list options</source>
         <translation>配置剪贴板监控、解析历史和解析列表选项</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="703"/>
-        <location filename="../../gui/component/setting/card.py" line="704"/>
-        <location filename="../../gui/component/setting/card.py" line="705"/>
+        <location filename="../../gui/component/setting/card.py" line="736"/>
+        <location filename="../../gui/component/setting/card.py" line="737"/>
+        <location filename="../../gui/component/setting/card.py" line="738"/>
         <source>Configure…</source>
         <translation>设置…</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="709"/>
+        <location filename="../../gui/component/setting/card.py" line="742"/>
         <source>Monitor Clipboard Settings</source>
         <translation>剪贴板监控设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="709"/>
+        <location filename="../../gui/component/setting/card.py" line="742"/>
         <source>Configure the behavior of clipboard monitoring</source>
         <translation>配置剪贴板监控行为</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="710"/>
+        <location filename="../../gui/component/setting/card.py" line="743"/>
         <source>Auto-select Download Items Settings</source>
         <translation>自动选择下载项设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="710"/>
+        <location filename="../../gui/component/setting/card.py" line="743"/>
         <source>Configure how items in the parse list are automatically selected after parsing</source>
         <translation>配置解析后如何自动选择解析列表中的项目</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="711"/>
+        <location filename="../../gui/component/setting/card.py" line="744"/>
         <source>Save Parse History</source>
         <translation>保存解析记录</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="711"/>
+        <location filename="../../gui/component/setting/card.py" line="744"/>
         <source>Save the history of parsed links</source>
         <translation>保存已解析链接的历史记录</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="708"/>
+        <location filename="../../gui/component/setting/card.py" line="741"/>
         <source>Parse List Settings</source>
         <translation>解析列表设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="708"/>
+        <location filename="../../gui/component/setting/card.py" line="741"/>
         <source>Customize the display and behavior of the parse list</source>
         <translation>自定义解析列表的显示和行为</translation>
     </message>
@@ -3794,67 +4134,67 @@ This software contains no advertisements, trackers, or analytics SDKs of any kin
 <context>
     <name>PersonalizationCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="115"/>
+        <location filename="../../gui/component/setting/card.py" line="114"/>
         <source>Personalization</source>
         <translation>个性化</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="115"/>
+        <location filename="../../gui/component/setting/card.py" line="114"/>
         <source>Customize the app theme, colors, and visual effects</source>
         <translation>自定义应用主题、颜色和视觉效果</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="119"/>
+        <location filename="../../gui/component/setting/card.py" line="118"/>
         <source>Light</source>
         <translation>浅色</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="119"/>
+        <location filename="../../gui/component/setting/card.py" line="118"/>
         <source>Dark</source>
         <translation>深色</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="119"/>
+        <location filename="../../gui/component/setting/card.py" line="118"/>
         <source>System default</source>
         <translation>系统默认</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="121"/>
+        <location filename="../../gui/component/setting/card.py" line="120"/>
         <source>Customize…</source>
         <translation>自定义…</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="127"/>
+        <location filename="../../gui/component/setting/card.py" line="126"/>
         <source>Theme</source>
         <translation>主题</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="127"/>
+        <location filename="../../gui/component/setting/card.py" line="126"/>
         <source>Select the application theme</source>
         <translation>选择应用程序主题</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="128"/>
+        <location filename="../../gui/component/setting/card.py" line="127"/>
         <source>Accent Color</source>
         <translation>强调色</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="128"/>
+        <location filename="../../gui/component/setting/card.py" line="127"/>
         <source>Customize the accent color used in the application</source>
         <translation>自定义应用程序中使用的强调色</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="129"/>
+        <location filename="../../gui/component/setting/card.py" line="128"/>
         <source>Mica Effect</source>
         <translation>云母效果</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="129"/>
+        <location filename="../../gui/component/setting/card.py" line="128"/>
         <source>Apply translucent Mica effect (Windows 11 only)</source>
         <translation>应用半透明云母效果（仅限 Windows 11）</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="136"/>
+        <location filename="../../gui/component/setting/card.py" line="135"/>
         <source>Choose color</source>
         <translation>选择颜色</translation>
     </message>
@@ -3875,44 +4215,44 @@ This software contains no advertisements, trackers, or analytics SDKs of any kin
 <context>
     <name>PrioritySettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="240"/>
+        <location filename="../../gui/component/setting/card.py" line="239"/>
         <source>Video, Audio, and Codec Priority</source>
         <translation>画质、音质和编码优先级</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="240"/>
+        <location filename="../../gui/component/setting/card.py" line="239"/>
         <source>Customize download priority settings</source>
         <translation>自定义下载的优先级</translation>
     </message>
     <message>
+        <location filename="../../gui/component/setting/card.py" line="243"/>
         <location filename="../../gui/component/setting/card.py" line="244"/>
         <location filename="../../gui/component/setting/card.py" line="245"/>
-        <location filename="../../gui/component/setting/card.py" line="246"/>
         <source>Customize…</source>
         <translation>自定义…</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="251"/>
+        <location filename="../../gui/component/setting/card.py" line="250"/>
         <source>Video Quality Priority</source>
         <translation>画质优先级</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="252"/>
+        <location filename="../../gui/component/setting/card.py" line="251"/>
         <source>Audio Quality Priority</source>
         <translation>音质优先级</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="253"/>
+        <location filename="../../gui/component/setting/card.py" line="252"/>
         <source>Codec Priority</source>
         <translation>编码优先级</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="255"/>
+        <location filename="../../gui/component/setting/card.py" line="254"/>
         <source>About Custom Priority Settings</source>
         <translation>有关自定义优先级的说明</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="257"/>
+        <location filename="../../gui/component/setting/card.py" line="256"/>
         <source>Instructions</source>
         <translation>说明</translation>
     </message>
@@ -3930,7 +4270,7 @@ This software contains no advertisements, trackers, or analytics SDKs of any kin
     <message>
         <location filename="../../gui/component/profile.py" line="46"/>
         <source>Logout</source>
-        <translation>注销</translation>
+        <translation>退出登录</translation>
     </message>
     <message>
         <location filename="../../gui/component/profile.py" line="49"/>
@@ -3940,17 +4280,17 @@ This software contains no advertisements, trackers, or analytics SDKs of any kin
     <message>
         <location filename="../../gui/component/profile.py" line="68"/>
         <source>Log Out</source>
-        <translation>注销</translation>
+        <translation>退出登录</translation>
     </message>
     <message>
         <location filename="../../gui/component/profile.py" line="68"/>
         <source>Are you sure you want to log out? This will also clear locally stored cookies.</source>
-        <translation>确定要注销登录吗？这将会同时清除本地存储的 Cookies。</translation>
+        <translation>确定要退出登录吗？这将会同时清除本地存储的 Cookies。</translation>
     </message>
     <message>
         <location filename="../../gui/component/profile.py" line="74"/>
         <source>Successfully logged out</source>
-        <translation>注销登录成功</translation>
+        <translation>退出登录成功</translation>
     </message>
 </context>
 <context>
@@ -4055,47 +4395,47 @@ ISP：{isp}</translation>
 <context>
     <name>ProxySettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="524"/>
+        <location filename="../../gui/component/setting/card.py" line="557"/>
         <source>Proxy Settings</source>
         <translation>代理设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="524"/>
+        <location filename="../../gui/component/setting/card.py" line="557"/>
         <source>Adjust proxy server settings used for parsing and downloading</source>
         <translation>调整用于解析和下载的代理服务器设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="526"/>
+        <location filename="../../gui/component/setting/card.py" line="559"/>
         <source>Do not use proxy</source>
         <translation>不使用代理</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="526"/>
+        <location filename="../../gui/component/setting/card.py" line="559"/>
         <source>Use system proxy</source>
         <translation>使用系统代理</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="526"/>
+        <location filename="../../gui/component/setting/card.py" line="559"/>
         <source>Manual configuration</source>
         <translation>手动设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="528"/>
+        <location filename="../../gui/component/setting/card.py" line="561"/>
         <source>Configure…</source>
         <translation>设置…</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="533"/>
+        <location filename="../../gui/component/setting/card.py" line="566"/>
         <source>Proxy Mode</source>
         <translation>代理模式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="533"/>
+        <location filename="../../gui/component/setting/card.py" line="566"/>
         <source>Select the proxy used for parsing and downloading</source>
         <translation>选择用于解析和下载的代理</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="534"/>
+        <location filename="../../gui/component/setting/card.py" line="567"/>
         <source>Configure Proxy Server</source>
         <translation>设置代理服务器</translation>
     </message>
@@ -4116,32 +4456,32 @@ ISP：{isp}</translation>
 <context>
     <name>RuleBuilderWidget</name>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="610"/>
+        <location filename="../../gui/component/rule_builder.py" line="612"/>
         <source>Directory structure</source>
         <translation>目录结构</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="616"/>
+        <location filename="../../gui/component/rule_builder.py" line="618"/>
         <source>Add level</source>
         <translation>添加层级</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="620"/>
+        <location filename="../../gui/component/rule_builder.py" line="622"/>
         <source>At most {count} directory levels</source>
         <translation>最多 {count} 层目录</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="649"/>
+        <location filename="../../gui/component/rule_builder.py" line="651"/>
         <source>File name</source>
         <translation>文件名</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="693"/>
+        <location filename="../../gui/component/rule_builder.py" line="695"/>
         <source>This rule cannot be shown in the visual editor ({reason}). Edit it in the advanced section below.</source>
         <translation>该规则无法在可视化编辑器中显示（{reason}），请在下方的高级区域中编辑。</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="742"/>
+        <location filename="../../gui/component/rule_builder.py" line="744"/>
         <source>Level {number}</source>
         <translation>第 {number} 层</translation>
     </message>
@@ -4149,27 +4489,27 @@ ISP：{isp}</translation>
 <context>
     <name>RuleLevelRow</name>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="444"/>
+        <location filename="../../gui/component/rule_builder.py" line="442"/>
         <source>Add fragment</source>
         <translation>添加片段</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="454"/>
+        <location filename="../../gui/component/rule_builder.py" line="452"/>
         <source>Move up</source>
         <translation>上移</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="455"/>
+        <location filename="../../gui/component/rule_builder.py" line="453"/>
         <source>Move down</source>
         <translation>下移</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="456"/>
+        <location filename="../../gui/component/rule_builder.py" line="454"/>
         <source>Delete level</source>
         <translation>删除层级</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="497"/>
+        <location filename="../../gui/component/rule_builder.py" line="495"/>
         <source>Empty, will be skipped</source>
         <translation>为空，将被省略</translation>
     </message>
@@ -4182,7 +4522,7 @@ ISP：{isp}</translation>
         <translation type="vanished">插入变量</translation>
     </message>
     <message>
-        <location filename="../../gui/component/rule_builder.py" line="528"/>
+        <location filename="../../gui/component/rule_builder.py" line="526"/>
         <source>Insert text</source>
         <translation>插入文字</translation>
     </message>
@@ -4362,47 +4702,47 @@ ISP：{isp}</translation>
 <context>
     <name>SUBTITLES_ALIGNMENT</name>
     <message>
-        <location filename="../../util/common/translator.py" line="119"/>
+        <location filename="../../util/common/translator.py" line="144"/>
         <source>Bottom Left</source>
         <translation>底部左对齐</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="120"/>
+        <location filename="../../util/common/translator.py" line="145"/>
         <source>Bottom Center</source>
         <translation>底部居中</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="121"/>
+        <location filename="../../util/common/translator.py" line="146"/>
         <source>Bottom Right</source>
         <translation>底部右对齐</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="122"/>
+        <location filename="../../util/common/translator.py" line="147"/>
         <source>Middle Left</source>
         <translation>中部左对齐</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="123"/>
+        <location filename="../../util/common/translator.py" line="148"/>
         <source>Middle Center</source>
         <translation>中部居中</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="124"/>
+        <location filename="../../util/common/translator.py" line="149"/>
         <source>Middle Right</source>
         <translation>中部右对齐</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="125"/>
+        <location filename="../../util/common/translator.py" line="150"/>
         <source>Top Left</source>
         <translation>顶部左对齐</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="126"/>
+        <location filename="../../util/common/translator.py" line="151"/>
         <source>Top Center</source>
         <translation>顶部居中</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="127"/>
+        <location filename="../../util/common/translator.py" line="152"/>
         <source>Top Right</source>
         <translation>顶部右对齐</translation>
     </message>
@@ -4410,7 +4750,7 @@ ISP：{isp}</translation>
 <context>
     <name>SUBTITLE_TRACK_TITLE</name>
     <message>
-        <location filename="../../util/common/translator.py" line="374"/>
+        <location filename="../../util/common/translator.py" line="401"/>
         <source>{name} (AI Generated)</source>
         <translation>{name}（AI 生成）</translation>
     </message>
@@ -4488,42 +4828,6 @@ ISP：{isp}</translation>
         <location filename="../../gui/component/widget/segment.py" line="49"/>
         <source>Pagination</source>
         <translation>分页</translation>
-    </message>
-</context>
-<context>
-    <name>SelectAreaDialog</name>
-    <message>
-        <location filename="../../gui/dialog/setting/select_area.py" line="15"/>
-        <source>Select Geographic Location</source>
-        <translation>选择地理位置</translation>
-    </message>
-    <message>
-        <location filename="../../gui/dialog/setting/select_area.py" line="17"/>
-        <source>Please select your actual location. The program will automatically match a more suitable CDN server accordingly to improve download speed.</source>
-        <translation>请选择你的实际所在地，程序会据此自动匹配更合适的 CDN 服务器，以提升下载速度。</translation>
-    </message>
-    <message>
-        <location filename="../../gui/dialog/setting/select_area.py" line="19"/>
-        <source>Tip: If you are using a proxy, please select the region where the proxy server is located.</source>
-        <translation>提示：如果正在使用代理，请选择代理服务器所在区域。</translation>
-    </message>
-    <message>
-        <location filename="../../gui/dialog/setting/select_area.py" line="21"/>
-        <source>China (Including Hong Kong, Macau, and Taiwan)</source>
-        <translation>中国（含港澳台地区）</translation>
-    </message>
-    <message>
-        <location filename="../../gui/dialog/setting/select_area.py" line="24"/>
-        <source>Other Regions</source>
-        <translation>其他地区</translation>
-    </message>
-    <message>
-        <source>Mainland China</source>
-        <translation type="vanished">中国大陆</translation>
-    </message>
-    <message>
-        <source>Outside Mainland China (Including Hong Kong, Macau, and Taiwan)</source>
-        <translation type="vanished">中国大陆以外地区（包括香港、澳门和台湾）</translation>
     </message>
 </context>
 <context>
@@ -4640,12 +4944,12 @@ ISP：{isp}</translation>
         <translation>缺少程序附带的 FFmpeg 可执行文件。请切换到“系统环境变量”或指定自定义路径。</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/setting.py" line="360"/>
+        <location filename="../../gui/interface/setting.py" line="370"/>
         <source>MCP server failed to start</source>
         <translation>MCP 服务器启动失败</translation>
     </message>
     <message>
-        <location filename="../../gui/interface/setting.py" line="374"/>
+        <location filename="../../gui/interface/setting.py" line="384"/>
         <source>Configuration takes effect after restart</source>
         <translation>配置重启后生效</translation>
     </message>
@@ -4653,22 +4957,22 @@ ISP：{isp}</translation>
 <context>
     <name>SortFlyoutWidget</name>
     <message>
-        <location filename="../../gui/component/download_list/top_widget.py" line="33"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="52"/>
         <source>Sort By</source>
         <translation>排序方式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/top_widget.py" line="43"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="62"/>
         <source>Sort Direction</source>
         <translation>排序方向</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/top_widget.py" line="45"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="64"/>
         <source>Ascending</source>
         <translation>升序</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/top_widget.py" line="47"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="66"/>
         <source>Descending</source>
         <translation>降序</translation>
     </message>
@@ -4694,63 +4998,63 @@ ISP：{isp}</translation>
 <context>
     <name>SubtitleSettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="305"/>
+        <location filename="../../gui/component/setting/card.py" line="346"/>
         <source>Subtitle Download Settings</source>
         <translation>字幕下载设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="305"/>
+        <location filename="../../gui/component/setting/card.py" line="346"/>
         <source>Adjust subtitle download settings</source>
         <translation>调整字幕下载设置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="312"/>
-        <location filename="../../gui/component/setting/card.py" line="313"/>
+        <location filename="../../gui/component/setting/card.py" line="353"/>
+        <location filename="../../gui/component/setting/card.py" line="354"/>
         <source>Customize…</source>
         <translation>自定义…</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="321"/>
+        <location filename="../../gui/component/setting/card.py" line="362"/>
         <source>Download Subtitles</source>
         <translation>下载字幕</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="322"/>
+        <location filename="../../gui/component/setting/card.py" line="363"/>
         <source>Subtitle Format</source>
         <translation>字幕格式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="323"/>
+        <location filename="../../gui/component/setting/card.py" line="364"/>
         <source>Subtitle Language</source>
         <translation>字幕语言</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="324"/>
+        <location filename="../../gui/component/setting/card.py" line="365"/>
         <source>Subtitle Style</source>
         <translation>字幕样式</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="324"/>
+        <location filename="../../gui/component/setting/card.py" line="365"/>
         <source>Only effective for ASS format subtitles</source>
         <translation>仅 ASS 格式字幕有效</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="325"/>
+        <location filename="../../gui/component/setting/card.py" line="366"/>
         <source>Embed Subtitles</source>
         <translation>嵌入字幕</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="325"/>
+        <location filename="../../gui/component/setting/card.py" line="366"/>
         <source>Embed subtitles into the video file as subtitle tracks, only available when the format is ASS and the output container is MKV</source>
         <translation>将字幕作为字幕轨嵌入到视频文件中，仅在字幕格式为 ASS 且输出容器为 MKV 时可用</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="326"/>
+        <location filename="../../gui/component/setting/card.py" line="367"/>
         <source>Delete Subtitles After Embedding</source>
         <translation>嵌入后删除字幕文件</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="326"/>
+        <location filename="../../gui/component/setting/card.py" line="367"/>
         <source>Delete the original subtitle files after embedding them into the video file</source>
         <translation>将字幕嵌入视频文件后删除原字幕文件</translation>
     </message>
@@ -4804,7 +5108,7 @@ ISP：{isp}</translation>
 <context>
     <name>TERMS_OF_USE</name>
     <message>
-        <location filename="../../util/common/translator.py" line="417"/>
+        <location filename="../../util/common/translator.py" line="444"/>
         <source>&lt;html&gt;This software is intended solely for personal learning and research purposes. Any content downloaded through this project &lt;b&gt;is strictly limited to personal, non-commercial use and must not be used for any commercial purpose, public distribution, sharing, resale, or unlawful profit.&lt;/b&gt;
 &lt;br&gt;&lt;br&gt;
 This software operates exclusively based on the user&apos;s own legitimate account access rights and &lt;b&gt;does not bypass any paywalls, membership restrictions, or technical protection measures.&lt;/b&gt; You may only download content that you are authorized to access through your normal login on the target platform. If your account does not have permission to access certain content, this software must not be used to obtain it.
@@ -4828,147 +5132,160 @@ Under no circumstances shall the developer be liable for any direct, indirect, i
 <context>
     <name>TIP_MESSAGES</name>
     <message>
-        <location filename="../../util/common/translator.py" line="321"/>
+        <location filename="../../util/common/translator.py" line="346"/>
         <source>Queued...</source>
         <translation>等待中...</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="322"/>
+        <location filename="../../util/common/translator.py" line="347"/>
         <source>Parsing...</source>
         <translation>解析中...</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="323"/>
+        <location filename="../../util/common/translator.py" line="348"/>
         <source>Waiting for the signature key...</source>
         <translation>正在获取签名密钥…</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="324"/>
+        <location filename="../../util/common/translator.py" line="349"/>
         <source>Paused</source>
         <translation>已暂停</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="325"/>
+        <location filename="../../util/common/translator.py" line="350"/>
         <source>Queued for FFmpeg...</source>
         <translation>等待 FFmpeg 处理中...</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="329"/>
+        <location filename="../../util/common/translator.py" line="353"/>
         <source>Converting...</source>
         <translation>转换中...</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="330"/>
         <source>Converting... {progress}%</source>
-        <translation>转换中... {progress}%</translation>
+        <translation type="vanished">转换中... {progress}%</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="331"/>
+        <location filename="../../util/common/translator.py" line="354"/>
         <source>You are already using the latest version</source>
         <translation>当前已是最新版本</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="332"/>
+        <location filename="../../util/common/translator.py" line="355"/>
         <source>Download completed</source>
         <translation>下载完成</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="333"/>
+        <location filename="../../util/common/translator.py" line="356"/>
         <source>All download tasks have been completed.</source>
         <translation>所有下载任务已完成</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="334"/>
+        <location filename="../../util/common/translator.py" line="357"/>
         <source>Expired</source>
         <translation>已失效</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="335"/>
+        <location filename="../../util/common/translator.py" line="358"/>
         <source>Additional Files</source>
         <translation>附加文件</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="336"/>
+        <location filename="../../util/common/translator.py" line="359"/>
         <source>Downloading Danmaku...</source>
         <translation>下载弹幕中...</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="337"/>
+        <location filename="../../util/common/translator.py" line="360"/>
         <source>Downloading Subtitles...</source>
         <translation>下载字幕中...</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="338"/>
+        <location filename="../../util/common/translator.py" line="361"/>
         <source>Downloading Cover...</source>
         <translation>下载封面中...</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="339"/>
+        <location filename="../../util/common/translator.py" line="362"/>
         <source>Parsing Chapters...</source>
         <translation>解析章节中...</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="340"/>
+        <location filename="../../util/common/translator.py" line="363"/>
         <source>Scraping Metadata...</source>
         <translation>刮削元数据中...</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="341"/>
+        <location filename="../../util/common/translator.py" line="364"/>
         <source>Parsing node: {title}</source>
         <translation>正在解析节点：{title}</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="342"/>
+        <location filename="../../util/common/translator.py" line="365"/>
         <source>Parsing page {page}, total {total_page} pages, progress: {progress}%</source>
         <translation>正在解析第 {page} 页，共 {total_page} 页，进度：{progress}%</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="343"/>
+        <location filename="../../util/common/translator.py" line="366"/>
         <source>Parsing link {link}, total {total_links} links, progress: {progress}%</source>
         <translation>正在解析第 {link} 条链接，共 {total_links} 条，进度：{progress}%</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="344"/>
+        <location filename="../../util/common/translator.py" line="367"/>
         <source>Media info updated</source>
         <translation>媒体信息已更新</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="345"/>
+        <location filename="../../util/common/translator.py" line="368"/>
         <source>Added to download queue</source>
         <translation>已加入到下载队列</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="346"/>
+        <location filename="../../util/common/translator.py" line="369"/>
         <source>Retrying in {seconds}s ({current}/{total})</source>
         <translation>{seconds} 秒后重试（{current}/{total}）</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="354"/>
+        <location filename="../../util/common/translator.py" line="377"/>
         <source>This video has no {requested}</source>
         <translation>该视频没有 {requested} 编码</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="355"/>
+        <location filename="../../util/common/translator.py" line="378"/>
         <source>This video has no {requested}, using {actual}</source>
         <translation>该视频没有 {requested} 编码，将改为下载 {actual}</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="356"/>
+        <location filename="../../util/common/translator.py" line="380"/>
+        <source>Failed to fetch subtitles and chapters for some downloads (the request may have been blocked by Bilibili&apos;s risk control). They were skipped, and the videos are not affected</source>
+        <translation>部分任务的字幕与章节获取失败（请求可能被 B 站风控拦截），已跳过，视频本身不受影响</translation>
+    </message>
+    <message>
+        <location filename="../../util/common/translator.py" line="381"/>
         <source>Search: {keyword}</source>
         <translation>搜索：{keyword}</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="326"/>
+        <location filename="../../util/common/translator.py" line="382"/>
+        <source>{time} left</source>
+        <translation>剩余 {time}</translation>
+    </message>
+    <message>
+        <location filename="../../util/common/translator.py" line="383"/>
+        <source>Completed at {time}</source>
+        <translation>完成于 {time}</translation>
+    </message>
+    <message>
+        <location filename="../../util/common/translator.py" line="351"/>
         <source>Merging...</source>
         <translation>合并中...</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="327"/>
         <source>Merging... {progress}%</source>
-        <translation>合并中... {progress}%</translation>
+        <translation type="vanished">合并中... {progress}%</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="328"/>
+        <location filename="../../util/common/translator.py" line="352"/>
         <source>Completed</source>
         <translation>已完成</translation>
     </message>
@@ -4997,63 +5314,99 @@ Under no circumstances shall the developer be liable for any direct, indirect, i
 <context>
     <name>TopStackedWidget</name>
     <message>
-        <location filename="../../gui/component/download_list/top_widget.py" line="126"/>
-        <location filename="../../gui/component/download_list/top_widget.py" line="151"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="359"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="391"/>
+        <source>Filter</source>
+        <translation>筛选</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/download_list/top_widget.py" line="362"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="394"/>
         <source>Sort</source>
         <translation>排序</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/top_widget.py" line="129"/>
-        <location filename="../../gui/component/download_list/top_widget.py" line="154"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="365"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="397"/>
         <source>Open Download Directory</source>
         <translation>打开下载目录</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/top_widget.py" line="133"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="369"/>
         <source>Start All</source>
         <translation>全部开始</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/top_widget.py" line="134"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="370"/>
         <source>Pause All</source>
         <translation>全部暂停</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/top_widget.py" line="135"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="371"/>
         <source>Delete All</source>
         <translation>全部删除</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/top_widget.py" line="158"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="401"/>
         <source>Clear All</source>
         <translation>清除记录</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/top_widget.py" line="183"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="426"/>
+        <source>Search</source>
+        <translation>搜索</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/download_list/top_widget.py" line="455"/>
         <source>Creation Time</source>
         <translation>创建时间</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/top_widget.py" line="184"/>
-        <location filename="../../gui/component/download_list/top_widget.py" line="200"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="456"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="472"/>
         <source>Title</source>
         <translation>标题名称</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/top_widget.py" line="185"/>
-        <location filename="../../gui/component/download_list/top_widget.py" line="201"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="457"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="473"/>
         <source>File Size</source>
         <translation>文件大小</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/top_widget.py" line="186"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="458"/>
         <source>Download Progress</source>
         <translation>下载进度</translation>
     </message>
     <message>
-        <location filename="../../gui/component/download_list/top_widget.py" line="199"/>
+        <location filename="../../gui/component/download_list/top_widget.py" line="471"/>
         <source>Completion Time</source>
         <translation>完成时间</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/download_list/top_widget.py" line="501"/>
+        <source>Downloading</source>
+        <translation>下载中</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/download_list/top_widget.py" line="502"/>
+        <source>Waiting</source>
+        <translation>等待中</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/download_list/top_widget.py" line="503"/>
+        <source>Paused</source>
+        <translation>已暂停</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/download_list/top_widget.py" line="504"/>
+        <source>Processing</source>
+        <translation>处理中</translation>
+    </message>
+    <message>
+        <location filename="../../gui/component/download_list/top_widget.py" line="505"/>
+        <source>Failed</source>
+        <translation>失败</translation>
     </message>
 </context>
 <context>
@@ -5115,132 +5468,132 @@ Under no circumstances shall the developer be liable for any direct, indirect, i
 <context>
     <name>VARIABLE_DESCRIPTION</name>
     <message>
-        <location filename="../../util/common/translator.py" line="174"/>
+        <location filename="../../util/common/translator.py" line="199"/>
         <source>Video publish time</source>
         <translation>视频发布时间</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="175"/>
+        <location filename="../../util/common/translator.py" line="200"/>
         <source>Video publish timestamp</source>
         <translation>视频发布时间戳</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="176"/>
+        <location filename="../../util/common/translator.py" line="201"/>
         <source>Download task creation time</source>
         <translation>下载任务创建时间</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="177"/>
+        <location filename="../../util/common/translator.py" line="202"/>
         <source>Download task creation timestamp</source>
         <translation>下载任务创建时间戳</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="178"/>
+        <location filename="../../util/common/translator.py" line="203"/>
         <source>Favorite time</source>
         <translation>收藏时间</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="179"/>
+        <location filename="../../util/common/translator.py" line="204"/>
         <source>Favorite timestamp</source>
         <translation>收藏时间戳</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="180"/>
+        <location filename="../../util/common/translator.py" line="205"/>
         <source>Last watched time</source>
         <translation>上次观看时间</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="181"/>
+        <location filename="../../util/common/translator.py" line="206"/>
         <source>Last watched timestamp</source>
         <translation>上次观看时间戳</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="185"/>
+        <location filename="../../util/common/translator.py" line="210"/>
         <source>Uploader id</source>
         <translation>UP主ID</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="186"/>
+        <location filename="../../util/common/translator.py" line="211"/>
         <source>Video quality</source>
         <translation>画质</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="187"/>
+        <location filename="../../util/common/translator.py" line="212"/>
         <source>Audio quality</source>
         <translation>音质</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="188"/>
+        <location filename="../../util/common/translator.py" line="213"/>
         <source>Video codec</source>
         <translation>编码</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="190"/>
+        <location filename="../../util/common/translator.py" line="215"/>
         <source>av number</source>
         <translation>av号</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="191"/>
+        <location filename="../../util/common/translator.py" line="216"/>
         <source>BV number</source>
         <translation>BV号</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="192"/>
+        <location filename="../../util/common/translator.py" line="217"/>
         <source>cid</source>
         <translation>cid</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="193"/>
+        <location filename="../../util/common/translator.py" line="218"/>
         <source>Episode id</source>
         <translation>ep_id</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="194"/>
+        <location filename="../../util/common/translator.py" line="219"/>
         <source>Season id</source>
         <translation>season_id</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="198"/>
+        <location filename="../../util/common/translator.py" line="223"/>
         <source>Item title</source>
         <translation>条目标题</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="199"/>
+        <location filename="../../util/common/translator.py" line="224"/>
         <source>Parent title</source>
         <translation>上级标题</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="205"/>
+        <location filename="../../util/common/translator.py" line="230"/>
         <source>Full video title</source>
         <translation>视频的完整标题</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="206"/>
+        <location filename="../../util/common/translator.py" line="231"/>
         <source>Current part&apos;s title</source>
         <translation>当前分P的小节标题</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="207"/>
+        <location filename="../../util/common/translator.py" line="232"/>
         <source>Content title (video title for single videos, part title for multi-part)</source>
         <translation>视频内容标题（普通视频为视频标题，分P视频为当前小节标题）</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="208"/>
+        <location filename="../../util/common/translator.py" line="233"/>
         <source>Node title</source>
         <translation>节点标题</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="209"/>
+        <location filename="../../util/common/translator.py" line="234"/>
         <source>Song title</source>
         <translation>歌曲名称</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="211"/>
+        <location filename="../../util/common/translator.py" line="236"/>
         <source>Multi-part video main title</source>
         <translation>该分P视频总标题</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="212"/>
+        <location filename="../../util/common/translator.py" line="237"/>
         <source>Main title if video has multiple parts; otherwise empty</source>
         <translation>若视频为多P，则为此视频的总标题；否则为空</translation>
     </message>
@@ -5261,72 +5614,72 @@ Under no circumstances shall the developer be liable for any direct, indirect, i
         <translation type="vanished">歌单标题</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="216"/>
+        <location filename="../../util/common/translator.py" line="241"/>
         <source>Multi-part video main title (if exists)</source>
         <translation>分P视频总标题（如果存在）</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="200"/>
-        <location filename="../../util/common/translator.py" line="220"/>
+        <location filename="../../util/common/translator.py" line="225"/>
+        <location filename="../../util/common/translator.py" line="245"/>
         <source>Part number</source>
         <translation>分P序号</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="218"/>
+        <location filename="../../util/common/translator.py" line="243"/>
         <source>Name of the source list</source>
         <translation>来源列表的名称</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="221"/>
+        <location filename="../../util/common/translator.py" line="246"/>
         <source>Part number (only for multi-part videos)</source>
         <translation>分P序号（仅当视频为多P时有效）</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="223"/>
+        <location filename="../../util/common/translator.py" line="248"/>
         <source>Collection title</source>
         <translation>合集名称</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="213"/>
+        <location filename="../../util/common/translator.py" line="238"/>
         <source>Interactive video title</source>
         <translation>互动视频标题</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="201"/>
-        <location filename="../../util/common/translator.py" line="225"/>
+        <location filename="../../util/common/translator.py" line="226"/>
+        <location filename="../../util/common/translator.py" line="250"/>
         <source>Section title (empty if not divided into sections)</source>
         <translation>章节名称（若未分章节则为空）</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="226"/>
+        <location filename="../../util/common/translator.py" line="251"/>
         <source>Section title</source>
         <translation>章节名称</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="202"/>
-        <location filename="../../util/common/translator.py" line="228"/>
+        <location filename="../../util/common/translator.py" line="227"/>
+        <location filename="../../util/common/translator.py" line="253"/>
         <source>Series title</source>
         <translation>本系列标题</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="229"/>
+        <location filename="../../util/common/translator.py" line="254"/>
         <source>Courses title</source>
         <translation>课程标题</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="236"/>
+        <location filename="../../util/common/translator.py" line="261"/>
         <source>Season title</source>
         <translation>本季标题</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="203"/>
-        <location filename="../../util/common/translator.py" line="237"/>
+        <location filename="../../util/common/translator.py" line="228"/>
+        <location filename="../../util/common/translator.py" line="262"/>
         <source>Episode title</source>
         <translation>本集标题</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="214"/>
-        <location filename="../../util/common/translator.py" line="215"/>
+        <location filename="../../util/common/translator.py" line="239"/>
+        <location filename="../../util/common/translator.py" line="240"/>
         <source>Title of the video; only set for multi-part or collection entries</source>
         <translation>该稿件的标题（仅分P与合集条目有值）</translation>
     </message>
@@ -5335,57 +5688,57 @@ Under no circumstances shall the developer be liable for any direct, indirect, i
         <translation type="vanished">来源列表的名称，如「历史记录」「稍后再看」</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="238"/>
+        <location filename="../../util/common/translator.py" line="263"/>
         <source>Season number</source>
         <translation>本季编号</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="239"/>
+        <location filename="../../util/common/translator.py" line="264"/>
         <source>Episode number</source>
         <translation>本集编号</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="241"/>
+        <location filename="../../util/common/translator.py" line="266"/>
         <source>Favorites name</source>
         <translation>收藏夹名称</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="242"/>
+        <location filename="../../util/common/translator.py" line="267"/>
         <source>Favorites id</source>
         <translation>收藏夹ID</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="243"/>
+        <location filename="../../util/common/translator.py" line="268"/>
         <source>Favorites owner</source>
         <translation>收藏夹所有者</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="244"/>
+        <location filename="../../util/common/translator.py" line="269"/>
         <source>Favorites owner id</source>
         <translation>收藏夹所有者UID</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="246"/>
+        <location filename="../../util/common/translator.py" line="271"/>
         <source>User name</source>
         <translation>用户名称</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="247"/>
+        <location filename="../../util/common/translator.py" line="272"/>
         <source>User id</source>
         <translation>用户ID</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="184"/>
+        <location filename="../../util/common/translator.py" line="209"/>
         <source>Author of the song</source>
         <translation>歌曲作者</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="182"/>
+        <location filename="../../util/common/translator.py" line="207"/>
         <source>Sequence number</source>
         <translation>编号</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="183"/>
+        <location filename="../../util/common/translator.py" line="208"/>
         <source>Uploader name</source>
         <translation>UP主昵称</translation>
     </message>
@@ -5402,22 +5755,22 @@ Under no circumstances shall the developer be liable for any direct, indirect, i
         <translation type="vanished">课时标题</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="232"/>
+        <location filename="../../util/common/translator.py" line="257"/>
         <source>Mall courses id</source>
         <translation>会员购课程ID</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="233"/>
+        <location filename="../../util/common/translator.py" line="258"/>
         <source>Mall lesson id</source>
         <translation>会员购课时ID</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="234"/>
+        <location filename="../../util/common/translator.py" line="259"/>
         <source>Mall item id</source>
         <translation>会员购商品ID</translation>
     </message>
     <message>
-        <location filename="../../util/common/translator.py" line="235"/>
+        <location filename="../../util/common/translator.py" line="260"/>
         <source>Mall section id</source>
         <translation>会员购课时ID</translation>
     </message>
@@ -5475,7 +5828,7 @@ Under no circumstances shall the developer be liable for any direct, indirect, i
     <message>
         <location filename="../../util/common/translator.py" line="40"/>
         <source>4K UHD</source>
-        <translation>4K 超高清</translation>
+        <translation>4K 超清</translation>
     </message>
     <message>
         <location filename="../../util/common/translator.py" line="41"/>
@@ -5535,67 +5888,67 @@ Under no circumstances shall the developer be liable for any direct, indirect, i
 <context>
     <name>WindowBehaviorSettingCard</name>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="715"/>
+        <location filename="../../gui/component/setting/card.py" line="748"/>
         <source>Window Behavior</source>
         <translation>窗口行为</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="715"/>
+        <location filename="../../gui/component/setting/card.py" line="748"/>
         <source>Adjust the behavior of the main window during startup, runtime, and shutdown</source>
         <translation>调整主窗口在启动、运行和关闭时的行为</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="720"/>
+        <location filename="../../gui/component/setting/card.py" line="753"/>
         <source>Exit the program</source>
         <translation>退出程序</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="720"/>
+        <location filename="../../gui/component/setting/card.py" line="753"/>
         <source>Minimize to system tray</source>
         <translation>最小化到系统托盘</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="720"/>
+        <location filename="../../gui/component/setting/card.py" line="753"/>
         <source>Always ask</source>
         <translation>总是询问</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="724"/>
+        <location filename="../../gui/component/setting/card.py" line="757"/>
         <source>Stay on Top</source>
         <translation>窗口置顶</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="725"/>
+        <location filename="../../gui/component/setting/card.py" line="758"/>
         <source>Close the Main Window</source>
         <translation>关闭主窗口</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="722"/>
+        <location filename="../../gui/component/setting/card.py" line="755"/>
         <source>Start the application without showing the main window</source>
         <translation>启动程序时不显示主窗口</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="722"/>
+        <location filename="../../gui/component/setting/card.py" line="755"/>
         <source>Silent Start</source>
         <translation>静默启动</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="723"/>
+        <location filename="../../gui/component/setting/card.py" line="756"/>
         <source>Remember Window State</source>
         <translation>记住窗口状态</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="723"/>
+        <location filename="../../gui/component/setting/card.py" line="756"/>
         <source>Restore the window size and position from the last session on startup</source>
         <translation>启动时恢复上次关闭时的窗口大小和位置</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="724"/>
+        <location filename="../../gui/component/setting/card.py" line="757"/>
         <source>Keep the window always on top of the desktop</source>
         <translation>将窗口始终置于桌面顶部</translation>
     </message>
     <message>
-        <location filename="../../gui/component/setting/card.py" line="725"/>
+        <location filename="../../gui/component/setting/card.py" line="758"/>
         <source>Choose the action when closing the main window</source>
         <translation>选择关闭主窗口时的操作</translation>
     </message>

@@ -40,7 +40,7 @@ The model is cached under the application data directory:
 
 `BiliDownTrans\models\faster-whisper-large-v3`
 
-If Hugging Face is unreachable, download the model manually and configure the local model directory. Transcription currently defaults to `CUDA + float16`, so an NVIDIA GPU, working driver, and CUDA runtime are required. Failed tasks stay in the queue and can be retried after the environment is fixed.
+If Hugging Face is unreachable, download the model manually and configure the local model directory. The transcription device is controlled by `Transcribe/device` in `config.json` (no settings UI yet): `auto` (default) uses `CUDA + float16` when an NVIDIA GPU is visible and falls back to `CPU + int8` otherwise — much slower, but still produces subtitles; `cuda` requires a GPU and reports the reason when none is detected; `cpu` always uses the CPU. Laptops on battery power may disable the discrete GPU; plug in and retry the task to get GPU transcription back.
 
 ## Upstream Projects
 

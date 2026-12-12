@@ -75,6 +75,18 @@ if sys.platform == "win32":
 
         sys.exit(1)
 
+# --------- 打包产物自检 ---------
+
+# 发布流水线用随包的启动器带 --self-check 跑一遍，验证产物本身能用（见 util/misc/self_check.py）。
+# 必须排在日志配置之前：要先切到 Qt 测试模式，日志与配置才不会写进用户的真实目录。
+# 不带该参数时连模块都不导入，不进启动路径
+SELF_CHECK_MODE = "--self-check" in sys.argv
+
+if SELF_CHECK_MODE:
+    from util.misc import self_check
+
+    self_check.prepare()
+
 from PySide6.QtCore import QStandardPaths
 
 from logging.handlers import TimedRotatingFileHandler
@@ -376,7 +388,10 @@ class Application(QApplication):
         self.aboutToQuit.connect(self.cleanup_instance_state)
         self.network_ready.connect(self.init_auth_info)
 
-        self.init_single_instance()
+        # 自检不参与单实例：本机已开着一个实例时，它会被当成第二个实例，
+        # 唤醒那个实例后就直接退出了，什么也没检查
+        if not SELF_CHECK_MODE:
+            self.init_single_instance()
 
         if sys.platform == "win32":
             self.app_mutex_handle = self._msw_create_mutex(APP_MUTEX_NAME)
@@ -595,14 +610,20 @@ class Application(QApplication):
             logger.exception("启动 MCP 服务器失败")
 
     def warmup_network_stack(self):
-        # 导入 httpx 需要连带加载 httpcore 等一系列模块（约 0.3 秒），首次构建 SSL 上下文
+        # 导入 httpx、httpcore 等一系列模块（约 0.3 秒），首次构建 SSL 上下文
         # 需要加载完整的 CA 证书列表（约 0.5 秒）。两者都放到后台线程完成，避免在 GUI 线程
         # 上付出这笔开销。
+        #
+        # httpcore 要单独导入：httpx 0.28 起只在 HTTPTransport.__init__ 里才 import httpcore，
+        # 光导入 httpx 并不会把它带进来。在这里先加载好，后面全局 client 与检查更新就不会
+        # 在各自线程上同时首次导入它（并发首次导入曾撞上导入锁的死锁检测，
+        # 见 request.ensure_tunnel_connection_patched）
         from threading import Thread
 
         def warmup():
             try:
                 import httpx  # noqa: F401
+                import httpcore  # noqa: F401
 
                 from util.network.request import get_ssl_context
 
@@ -636,6 +657,44 @@ class Application(QApplication):
 
         return mutex
 
+def flush_clipboard():
+    """
+    把本程序放到系统剪贴板上的数据实体化，使其在进程结束后仍可粘贴（#563）
+
+    Qt 在 Windows 上经 OleSetClipboard 放置剪贴板数据，用的是延迟渲染：系统剪贴板里
+    只登记了"有哪些格式"，真正的数据留在本进程的 QMimeData 里，等别的程序粘贴时
+    才现取。正常情况下 Qt 在 QGuiApplication 析构（连带 QWindowsClipboard 与
+    OleUninitialize）时会调 OleFlushClipboard 把数据交给系统；而 shutdown_process()
+    为了避开 QThread 的析构崩溃直接 TerminateProcess，这一步被整个跳过 ——
+    "复制后从没在别处粘贴过就关掉程序"，剪贴板就成了空的。
+
+    必须在 app.exec() 返回之后、shutdown_process() 之前调用：此时仍在初始化 OLE 的
+    主线程上，QApplication 尚未析构，QMimeData 还取得到数据，日志系统也还没关闭。
+    事件循环已经结束，flush 引起的剪贴板变更不会再触发 clipboard.changed，
+    不会误启动剪贴板监控的自动解析。
+
+    Linux X11（交给剪贴板管理器的 SAVE_TARGETS）与 macOS（兑现延迟提供的数据）上
+    同样的收尾也在析构里，理论上同样会被跳过，但 Qt 没有公开接口可以单独触发，
+    且无验证环境，这里只处理 Windows。
+    """
+    if sys.platform != "win32":
+        return
+
+    try:
+        ole32 = ctypes.WinDLL("ole32")
+        ole32.OleFlushClipboard.restype = ctypes.c_long
+
+        # 剪贴板被别的进程占用时立即返回 CLIPBRD_E_CANT_OPEN 而不是等待，不会拖住退出；
+        # 剪贴板上的数据不是本进程放的时调用同样无害
+        hr = ole32.OleFlushClipboard()
+
+    except (OSError, AttributeError):
+        logger.warning("刷新剪贴板失败：无法调用 OleFlushClipboard", exc_info = True)
+        return
+
+    if hr != 0:
+        logger.warning("刷新剪贴板失败，HRESULT = 0x%08X", hr & 0xFFFFFFFF)
+
 def _main():
     scaling_value = config.get(config.display_scaling).value
 
@@ -664,16 +723,21 @@ def _main():
     # Qt 需要在 QApplication 构造时读取平台参数。仅对特殊的 Windows 7
     # 兼容版自动添加参数，同时尊重用户显式传入的 -platform 选项。
     #
-    # --ensure-running 是本程序自己的开关（见 Application.ensure_running_mode），
+    # --ensure-running（见 Application.ensure_running_mode）与 --self-check 是本程序自己的开关，
     # 不传给 Qt，避免它对未知参数发出警告
-    app_args = [arg for arg in sys.argv if arg != ENSURE_RUNNING_FLAG]
+    app_args = [arg for arg in sys.argv if arg not in (ENSURE_RUNNING_FLAG, "--self-check")]
 
     if qt_win7_compatible and not any(arg == "-platform" or arg.startswith("-platform=") for arg in app_args):
         app_args.extend(["-platform", "windows:nodirectwrite"])
 
     app = Application(app_args)
     app.setup_app()
-    
+
+    # 三个平台的启动器都是 import main 后调用 _main()，不以 __main__ 运行本文件，
+    # 自检的入口只能放在这里。run() 不会返回，结果出来后经 shutdown_process 结束进程
+    if SELF_CHECK_MODE:
+        self_check.run(app, terminate = shutdown_process)
+
     from gui.interface.main_window import MainWindow
 
     app.window = MainWindow()
@@ -682,6 +746,8 @@ def _main():
     QTimer.singleShot(0, app.bootstrap_startup_tasks)
 
     exit_code = app.exec()
+
+    flush_clipboard()
 
     # 事件循环退出时 aboutToQuit 已经触发，实例锁与数据库写入均已收尾，
     # 此处不再让解释器去清理那些可能仍在运行的线程对象

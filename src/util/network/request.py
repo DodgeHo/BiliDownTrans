@@ -105,10 +105,69 @@ def _load_system_certs(context: ssl.SSLContext):
         # 叠加失败不影响上面已经加载好的证书，保持原有行为继续可用即可，不必让整个上下文构建失败
         logger.warning("加载系统根证书失败，仅使用已加载的证书列表", exc_info = True)
 
+_tunnel_patch_lock = Lock()
+
+def ensure_tunnel_connection_patched():
+    """
+    修补 httpcore 代理隧道连接建立失败时不释放连接池槽位的问题（Issue #509）
+
+    经 HTTP 代理访问 https 时，httpcore 先向代理发 CONNECT，拿到 200 后再在隧道里做 TLS 握手。
+    httpcore 1.0.9 的 TunnelHTTPConnection 在「CONNECT 已成功、TLS 握手失败或超时」时不会关闭底层连接：
+    那条连接停在 ACTIVE 状态，is_closed / has_expired / is_idle 全是 False，连接池永远不会回收它。
+    每超时一次就永久少一个槽位，攒满上限后所有请求都只能排队排到 PoolTimeout，只有重启程序才能恢复 ——
+    批量下载经本地代理跑上几十分钟后整条队列停摆，正是这么来的。直连与 SOCKS 代理在失败时
+    都会把连接标记为失效，不受影响。
+
+    修法是在隧道尚未建成就抛异常时主动关掉底层连接，连接池随后按「已关闭」把它清理掉。
+    依赖 _connected / _connection 两个私有属性，httpcore 改了内部实现时只记日志、不打补丁，
+    test_proxy_tunnel_leak.py 会在那时失败，提醒重新确认上游是否已经修复。
+    """
+    # 必须先导入包本身，再导入子模块，不能省。httpx 0.28 把 import httpcore 推迟到了
+    # HTTPTransport.__init__ 里，启动时检查更新（经 get_env_mounts 走到这里）与全局 client
+    # （先建直连 transport）会在两个线程上同时首次导入 httpcore。直接导入子模块时，
+    # 导入系统先锁 httpcore._sync.http_proxy 再回头锁父包；另一边 import httpcore 则是
+    # 先锁父包、执行 __init__ 时再锁子模块 —— 加锁顺序相反，被死锁检测撞上后一边拿到
+    # 「partially initialized module」，另一边因父包导入失败被移出 sys.modules 而抛
+    # KeyError('httpcore._sync')。先 import httpcore 会等对方把整个包初始化完，顺序就一致了
+    import httpcore  # noqa: F401
+
+    from httpcore._sync.http_proxy import TunnelHTTPConnection
+
+    with _tunnel_patch_lock:
+        original = TunnelHTTPConnection.handle_request
+
+        if getattr(original, "_bili23_tunnel_patch", False):
+            return
+
+        # 补丁读的两个私有属性都在 __init__ 里赋值，名字会出现在它的 co_names 中
+        if not {"_connected", "_connection"} <= set(TunnelHTTPConnection.__init__.__code__.co_names):
+            logger.warning("httpcore 的代理隧道连接实现已变化，未应用连接泄漏补丁")
+            return
+
+        def handle_request(self, request):
+            try:
+                return original(self, request)
+
+            except BaseException:
+                # 隧道已建成后的失败由内层连接自己处理，与直连的行为一致，这里不插手
+                if not self._connected:
+                    try:
+                        self._connection.close()
+
+                    except Exception:
+                        logger.debug("关闭建立失败的代理隧道连接时出错", exc_info = True)
+
+                raise
+
+        handle_request._bili23_tunnel_patch = True
+        TunnelHTTPConnection.handle_request = handle_request
+
 def get_mounts(proxies = None):
     import httpx
 
     if proxies:
+        ensure_tunnel_connection_patched()
+
         proxy_url = proxies.get("http") or proxies.get("https")
 
         return {
@@ -146,6 +205,8 @@ def get_env_mounts():
             # NO_PROXY 命中的地址，None 表示改用 Client 的默认 transport，即直连
             mounts[pattern] = None
         else:
+            ensure_tunnel_connection_patched()
+
             try:
                 # httpx 对 http(s) 代理不使用 retries，此处与 get_mounts 一样只依赖代理本身的连接行为
                 mounts[pattern] = httpx.HTTPTransport(proxy = proxy_url, limits = get_limits(), verify = get_ssl_context())
@@ -172,12 +233,64 @@ def get_proxy_mounts():
         case _:
             return None
 
+def _resolve_client_proxy(mounts):
+    """
+    找出访问 B 站（https）时实际经过的代理，返回 (代理模式, 不含账号密码的代理地址)，直连时返回 None。
+
+    以 mounts 为准而不是只看 proxy_mode：选了「使用系统代理」但系统里根本没开代理，
+    或者那条挂载因协议不支持被跳过（见 get_env_mounts），请求其实都是直连的。
+    """
+    import httpx
+
+    if not mounts:
+        return None
+
+    match config.get(config.proxy_mode):
+        case ProxyMode.MANUAL:
+            from .proxy import Proxy
+
+            proxy_url = (Proxy().get_proxies() or {}).get("https")
+
+        case ProxyMode.SYSTEM:
+            proxies = _get_environment_proxies()
+
+            proxy_url = next((proxies[pattern] for pattern in ("https://", "all://") if mounts.get(pattern) is not None), None)
+
+        case _:
+            proxy_url = None
+
+    if not proxy_url:
+        return None
+
+    try:
+        url = httpx.URL(proxy_url)
+
+        address = f"{url.host}:{url.port}" if url.port else url.host
+
+    except Exception:
+        # 地址格式不合法时 transport 本身就建不起来，走不到这里；保险起见只是不展示地址
+        address = ""
+
+    return config.get(config.proxy_mode), address
+
+def get_client_proxy():
+    """全局 client 访问 B 站时经过的代理，见 _resolve_client_proxy。client 尚未创建时为 None"""
+    return _client_proxy
+
+# 代理模式需要重启才生效（config.proxy_mode 带 restart = True），设置里的当前值未必是 client 正在用的。
+# 网络出错时要告诉用户「是哪个代理连不上」，只能以建 client 那一刻记下的为准
+_client_proxy = None
+
 def _create_client():
+    global _client_proxy
+
     import httpx
 
     transport = httpx.HTTPTransport(retries = 3, limits = get_limits(), verify = get_ssl_context())
 
     mounts = get_proxy_mounts()
+
+    _client_proxy = _resolve_client_proxy(mounts)
 
     match config.get(config.proxy_mode):
         case ProxyMode.MANUAL:

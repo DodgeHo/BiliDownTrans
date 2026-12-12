@@ -154,7 +154,7 @@ jobs:
         run: |
           # 模板只提供 runtime、site-packages、bundle 与随包的 LICENSE，
           # 启动器由下一步现场编译后放入
-          Invoke-WebRequest -Uri "https://github.com/ScottSloan/Python-Static/releases/download/v0.1.9/windows_x64_runtime.zip" -OutFile windows_x64_runtime.zip
+          Invoke-WebRequest -Uri "https://github.com/ScottSloan/Python-Static/releases/download/v0.2.2/windows_x64_runtime.zip" -OutFile windows_x64_runtime.zip
 
           Expand-Archive windows_x64_runtime.zip -DestinationPath runtime-src
 
@@ -211,6 +211,19 @@ jobs:
 
           & $inno "/DSignedUninstallerDir=$env:UNINSTALLER_DIR" "$script"
 
+      # 用即将发布的便携包跑一遍自检：依赖缺不缺、模块能不能导入、主窗口造不造得出来、
+      # 过程中有没有报错（见 src/util/misc/self_check.py）。运行时来自 Python-Static，
+      # 与 requirements.txt 各自维护，少带一个包测试照样全绿，只能在产物上发现。
+      # 在解压出来的副本上跑，不往构建目录里写任何东西
+      - name: Verify Windows package
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP "verify-windows"
+          Remove-Item $dir -Recurse -Force -ErrorAction SilentlyContinue
+          Expand-Archive "Bili23-Downloader_${{ env.VERSION_NAME }}_windows_x64_portable.zip" -DestinationPath $dir
+
+          # 便携包里带着一层 Bili23-Downloader 目录，用户解压出来也是这样
+          python scripts/verify_package.py (Join-Path $dir "Bili23-Downloader\Bili23.exe")
+
       # 安装程序是用户下载后双击的那个文件，与 loader 是两条独立的信任路径：
       # 上面那次签名覆盖便携版里的 exe，这次覆盖 setup 本身。
       # 必须等 ISCC 跑完 —— 签名要在打包之后，反过来安装包里装的就是未签名的 loader
@@ -244,7 +257,7 @@ jobs:
       - name: Prepare Windows 7 runtime
         run: |
           # 下载 Python 静态运行时环境
-          Invoke-WebRequest -Uri "https://github.com/ScottSloan/Python-Static/releases/download/v0.1.9/windows_x64_runtime_for_win7.zip" -OutFile windows_x64_runtime_for_win7.zip
+          Invoke-WebRequest -Uri "https://github.com/ScottSloan/Python-Static/releases/download/v0.2.2/windows_x64_runtime_for_win7.zip" -OutFile windows_x64_runtime_for_win7.zip
 
           Expand-Archive windows_x64_runtime_for_win7.zip -DestinationPath runtime-src-win7
 
@@ -263,6 +276,16 @@ jobs:
           url: https://github.com/ScottSloan/Bili23-Downloader
           email: ${{ secrets.CERTUM_EMAIL }}
           otp-seed: ${{ secrets.CERTUM_OTP }}
+
+      # Win7 版只出安装包，没有便携包可解压，拷一份发布目录来跑。
+      # runner 不是 Win7，这里验证的是这套运行时带没带齐依赖，不是系统兼容性
+      - name: Verify Windows 7 package
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP "verify-windows7"
+          Remove-Item $dir -Recurse -Force -ErrorAction SilentlyContinue
+          Copy-Item -Path Bili23-Downloader -Destination $dir -Recurse
+
+          python scripts/verify_package.py (Join-Path $dir "Bili23.exe")
 
       - name: Package Windows 7 version
         run: |
@@ -342,7 +365,7 @@ jobs:
       - name: Prepare Linux runtime
         run: |
           # 下载 Python 静态运行时环境
-          wget https://github.com/ScottSloan/Python-Static/releases/download/v0.1.9/linux_${{ matrix.arch }}_runtime.zip
+          wget https://github.com/ScottSloan/Python-Static/releases/download/v0.2.2/linux_${{ matrix.arch }}_runtime.zip
 
           unzip linux_${{ matrix.arch }}_runtime.zip -d Bili23-Downloader
 
@@ -450,6 +473,23 @@ jobs:
           chmod +x buildroot/DEBIAN/postrm
 
           dpkg-deb --build buildroot Bili23-Downloader_${{ env.VERSION_NAME }}_linux_${{ matrix.arch }}.deb
+
+      # 用便携包跑一遍自检，说明见 Windows 的同名步骤。deb、rpm、AppImage 装的是同一个
+      # Bili23-Downloader 目录，验证这一份即可。
+      # 先装 Qt 需要的系统库：用户桌面上都有，runner 上没有，缺了在 import 阶段就失败，
+      # 那是环境问题而不是产物问题（与 quality.yml 的测试同一份清单）。没有显示环境，
+      # 自检自动改用 offscreen 平台插件
+      - name: Verify Linux package
+        run: |
+          sudo apt-get install -y libegl1 libgl1 libxkbcommon-x11-0 \
+            libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 \
+            libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-cursor0
+
+          dir="$RUNNER_TEMP/verify-linux"
+          rm -rf "$dir" && mkdir -p "$dir"
+          tar -xzf Bili23-Downloader_${{ env.VERSION_NAME }}_linux_${{ matrix.arch }}_portable.tar.gz -C "$dir"
+
+          python scripts/verify_package.py "$dir/Bili23-Downloader/bili23-downloader"
 
       - name: Package Linux rpm version
         run: |
@@ -635,9 +675,13 @@ jobs:
   macos-build:
     if: needs.get-version.outputs.BUILD_MACOS == 'true'
     needs: get-version
+    environment: apple_signing
     env:
       VERSION: ${{ needs.get-version.outputs.VERSION }}
       VERSION_NAME: ${{ needs.get-version.outputs.VERSION_NAME }}
+      # 没有配置证书（例如 fork 仓库）时跳过签名与公证，照常产出未签名的安装包
+      MACOS_SIGNING: ${{ secrets.MACOS_CERT_P12 != '' }}
+      MACOS_NOTARIZE: ${{ secrets.MACOS_CERT_P12 != '' && secrets.APPLE_API_KEY_P8 != '' }}
     outputs:
       VERSION: ${{ env.VERSION }}
       VERSION_NAME: ${{ env.VERSION_NAME }}
@@ -678,7 +722,7 @@ jobs:
       - name: Prepare macOS runtime
         run: |
           # 下载 Python 静态运行时环境
-          wget https://github.com/ScottSloan/Python-Static/releases/download/v0.1.9/macos_${{ matrix.arch }}_runtime.zip
+          wget https://github.com/ScottSloan/Python-Static/releases/download/v0.2.2/macos_${{ matrix.arch }}_runtime.zip
 
           unzip macos_${{ matrix.arch }}_runtime.zip -d Bili23-Downloader
 
@@ -691,9 +735,46 @@ jobs:
 
           python -m compileall Bili23-Downloader
 
-      - name: Package macOS version
+      - name: Import signing certificate
+        if: env.MACOS_SIGNING == 'true'
+        env:
+          MACOS_CERT_P12: ${{ secrets.MACOS_CERT_P12 }}
+          MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+          MACOS_SIGN_IDENTITY: ${{ secrets.MACOS_SIGN_IDENTITY || vars.MACOS_SIGN_IDENTITY }}
         run: |
-          # 先打包为 .app
+          # 证书导入到一个临时钥匙串，用完即删，不碰 runner 的登录钥匙串
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(openssl rand -hex 16)"
+
+          echo "$MACOS_CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/cert.p12" -k "$KEYCHAIN" -f pkcs12 \
+            -P "$MACOS_CERT_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+
+          rm -f "$RUNNER_TEMP/cert.p12"
+
+          # 没有单独配置签名身份时，直接从导入的证书里取 Developer ID Application 身份
+          if [ -z "$MACOS_SIGN_IDENTITY" ]; then
+            MACOS_SIGN_IDENTITY="$(security find-identity -v -p codesigning "$KEYCHAIN" \
+              | grep -o '"Developer ID Application: [^"]*"' | head -n 1 | tr -d '"')"
+          fi
+
+          if [ -z "$MACOS_SIGN_IDENTITY" ]; then
+            echo "::error::证书中没有找到 Developer ID Application 签名身份"
+            security find-identity -v -p codesigning "$KEYCHAIN"
+            exit 1
+          fi
+
+          echo "KEYCHAIN=$KEYCHAIN" >> "$GITHUB_ENV"
+          echo "SIGN_IDENTITY=$MACOS_SIGN_IDENTITY" >> "$GITHUB_ENV"
+
+      - name: Build macOS app bundle
+        run: |
           mkdir -p dmg_build/Bili23-Downloader.app/Contents/{MacOS,Resources}
 
           cp -r Bili23-Downloader/* dmg_build/Bili23-Downloader.app/Contents/Resources/
@@ -734,13 +815,73 @@ jobs:
           #!/bin/bash
           SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
           APP_RESOURCES="$SCRIPT_DIR/../Resources"
+          # 签名后 .app 内的任何改动都会破坏签名封印，禁止运行时往包里写 __pycache__
+          export PYTHONDONTWRITEBYTECODE=1
           cd "$APP_RESOURCES"
           exec ./bili23-downloader
           EOF
 
           chmod +x dmg_build/Bili23-Downloader.app/Contents/MacOS/main
 
-          # 再打包为 dmg
+      - name: Sign macOS app bundle
+        if: env.MACOS_SIGNING == 'true'
+        run: |
+          APP="dmg_build/Bili23-Downloader.app"
+          ENTITLEMENTS="assets/macos/entitlements.plist"
+
+          sign() {
+            codesign --force --options runtime --timestamp \
+              --entitlements "$ENTITLEMENTS" \
+              --keychain "$KEYCHAIN" --sign "$SIGN_IDENTITY" "$1"
+          }
+
+          # 公证要求包内每一个 Mach-O 都带 Developer ID 签名、Hardened Runtime 与时间戳，
+          # 必须由内到外签：先签所有单个二进制，再签 .framework / .app 子包，最后签整个 .app
+          python - "$APP/Contents/Resources" > "$RUNNER_TEMP/macho.txt" << 'EOF'
+          import os, sys
+          MAGICS = {b"\xcf\xfa\xed\xfe", b"\xce\xfa\xed\xfe", b"\xca\xfe\xba\xbe", b"\xfe\xed\xfa\xcf", b"\xfe\xed\xfa\xce"}
+          for root, dirs, files in os.walk(sys.argv[1]):
+              for name in files:
+                  path = os.path.join(root, name)
+                  if os.path.islink(path):
+                      continue
+                  with open(path, "rb") as f:
+                      if f.read(4) in MAGICS:
+                          print(path)
+          EOF
+
+          echo "待签名的 Mach-O 文件数：$(wc -l < "$RUNNER_TEMP/macho.txt")"
+
+          while IFS= read -r file; do
+            sign "$file"
+          done < "$RUNNER_TEMP/macho.txt"
+
+          # 嵌套的 .framework / .app 按路径深度从深到浅签
+          find "$APP/Contents/Resources" -type d \( -name "*.framework" -o -name "*.app" \) \
+            | awk -F/ '{ print NF "\t" $0 }' | sort -rn | cut -f2- \
+            | while IFS= read -r bundle; do
+                sign "$bundle"
+              done
+
+          sign "$APP"
+
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          codesign --display --verbose=2 "$APP"
+
+      # 用签好名的 .app 跑一遍自检，说明见 Windows 的同名步骤。排在打 DMG 与公证之前，
+      # 有问题尽早失败，不白等公证。
+      # 用 ditto 拷一份再跑：在原包里运行可能留下文件，破坏签名封印。直接调用
+      # Contents/Resources 下的启动器 —— Contents/MacOS/main 不转发命令行参数
+      - name: Verify macOS package
+        run: |
+          dir="$RUNNER_TEMP/verify-macos"
+          rm -rf "$dir" && mkdir -p "$dir"
+          ditto dmg_build/Bili23-Downloader.app "$dir/Bili23-Downloader.app"
+
+          python scripts/verify_package.py "$dir/Bili23-Downloader.app/Contents/Resources/bili23-downloader"
+
+      - name: Create DMG
+        run: |
           create-dmg \
             --volname "Bili23 Downloader Installer" \
             --window-pos 400 200 \
@@ -751,6 +892,59 @@ jobs:
             --app-drop-link 500 160 \
             "Bili23-Downloader_${{ env.VERSION_NAME }}_macos_${{ matrix.arch }}.dmg" \
             "dmg_build/Bili23-Downloader.app/"
+
+      - name: Sign DMG
+        if: env.MACOS_SIGNING == 'true'
+        run: |
+          DMG="Bili23-Downloader_${{ env.VERSION_NAME }}_macos_${{ matrix.arch }}.dmg"
+
+          codesign --force --timestamp --keychain "$KEYCHAIN" --sign "$SIGN_IDENTITY" "$DMG"
+          codesign --verify --verbose=2 "$DMG"
+
+      - name: Notarize DMG
+        if: env.MACOS_NOTARIZE == 'true'
+        env:
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+          APPLE_API_ISSUER_ID: ${{ secrets.APPLE_API_ISSUER_ID }}
+        run: |
+          DMG="Bili23-Downloader_${{ env.VERSION_NAME }}_macos_${{ matrix.arch }}.dmg"
+          KEY_FILE="$RUNNER_TEMP/AuthKey_${APPLE_API_KEY_ID}.p8"
+          RESULT_FILE="$RUNNER_TEMP/notary.json"
+
+          echo "$APPLE_API_KEY_P8" | base64 --decode > "$KEY_FILE"
+
+          NOTARY_AUTH=(--key "$KEY_FILE" --key-id "$APPLE_API_KEY_ID" --issuer "$APPLE_API_ISSUER_ID")
+
+          # --wait 会阻塞到苹果给出结果；失败时退出码非零，但仍要先拿到提交 ID 去取日志
+          xcrun notarytool submit "$DMG" "${NOTARY_AUTH[@]}" \
+            --wait --timeout 30m --output-format json > "$RESULT_FILE" || true
+
+          cat "$RESULT_FILE"
+
+          SUBMISSION_ID="$(python -c 'import json,sys; print(json.load(open(sys.argv[1])).get("id", ""))' "$RESULT_FILE" 2>/dev/null || true)"
+          STATUS="$(python -c 'import json,sys; print(json.load(open(sys.argv[1])).get("status", ""))' "$RESULT_FILE" 2>/dev/null || true)"
+
+          if [ "$STATUS" != "Accepted" ]; then
+            echo "::error::公证未通过，状态：${STATUS:-未知}"
+            if [ -n "$SUBMISSION_ID" ]; then
+              xcrun notarytool log "$SUBMISSION_ID" "${NOTARY_AUTH[@]}"
+            fi
+            exit 1
+          fi
+
+          # 把公证票据装订进 dmg，用户离线打开也能通过 Gatekeeper
+          xcrun stapler staple "$DMG"
+          xcrun stapler validate "$DMG"
+          spctl --assess --type open --context context:primary-signature --verbose=2 "$DMG"
+
+      - name: Clean up signing materials
+        if: always() && env.MACOS_SIGNING == 'true'
+        run: |
+          if [ -n "$KEYCHAIN" ]; then
+            security delete-keychain "$KEYCHAIN" || true
+          fi
+          rm -f "$RUNNER_TEMP"/cert.p12 "$RUNNER_TEMP"/AuthKey_*.p8
 
       - name: Upload macOS artifact
         uses: actions/upload-artifact@v7
